@@ -251,6 +251,44 @@ def sample_inquiry(sample_dir, sample_pp_sim, _ensure_results):
         os.chdir(cwd)
 
 
+def _copy_model_inputs(sample_dir, dst):
+    """Copies the SampleModel's Preprocessor and Simulation inputs to dst.
+
+    Copies from the vendored inputs, not the working copy: an inquiry model
+    opened earlier in the session holds a byte-range lock on the working
+    copy's TSDATA_IN.DSS, which makes copying that file fail on Windows.
+    """
+    import shutil
+
+    src = SAMPLE_DIR / _sample_variant()
+    if os.environ.get("PYWFM_SAMPLE_DIR") or not src.exists():
+        src = sample_dir
+    for sub in ("Preprocessor", "Simulation"):
+        shutil.copytree(src / sub, dst / sub)
+    if src != sample_dir and _dss_format() == 6:
+        shutil.copy2(dst / "Simulation" / "TSDATA_IN_dss6.DSS",
+                     dst / "Simulation" / "TSDATA_IN.DSS")
+
+
+@pytest.fixture(scope="session")
+def sample_copy(sample_dir, _ensure_results, tmp_path_factory):
+    """Private copy of the SampleModel, with Results, for tests that load it
+    again while the session-scoped ``sample_inquiry`` may be open.
+
+    A model loaded from its input files keeps some of them open (ET.dat, for
+    example), and the library refuses to open a file that is already open in
+    the process, so a second full load of the same directory fails. A copy
+    in another directory has different file names.
+    """
+    import shutil
+
+    d = tmp_path_factory.mktemp("copy")
+    _copy_model_inputs(sample_dir, d)
+    shutil.copytree(sample_dir / "Results", d / "Results")
+    (d / "Simulation" / "IW_ModelData_ForInquiry.bin").unlink(missing_ok=True)
+    return d
+
+
 @pytest.fixture(scope="session")
 def sample_simulation(sample_dir, tmp_path_factory):
     """Session-scoped sim-mode IWFMModel — shared across all sim tests.
@@ -280,8 +318,7 @@ def sample_simulation(sample_dir, tmp_path_factory):
     import shutil
 
     sim_dir = tmp_path_factory.mktemp("sim")
-    for sub in ("Preprocessor", "Simulation"):
-        shutil.copytree(sample_dir / sub, sim_dir / sub)
+    _copy_model_inputs(sample_dir, sim_dir)
     # Kernel needs Results/ to exist on instantiation (writes output files
     # into it during simulate_*; wants to truncate-or-create them up front).
     (sim_dir / "Results").mkdir(exist_ok=True)

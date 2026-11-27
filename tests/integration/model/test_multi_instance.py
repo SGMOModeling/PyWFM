@@ -14,13 +14,10 @@ Run with::
     pytest --runsim tests/integration/model/test_multi_instance.py
 
 These tests are marked ``simulation`` (and skip by default) because
-they create their own ``IWFMModel(is_for_inquiry=1)`` instances and
-conflict with the session-scoped ``sample_inquiry`` fixture in a
-shared session — the IWFM kernel's Fortran-unit bookkeeping doesn't
-fully reset between back-to-back instantiations once a sim-mode model
-has been created and killed earlier in the same session (which the
-``_ensure_results`` fixture does). Run them in their own pytest
-invocation to verify multi-instance behavior.
+they load the SampleModel twice more. They load a private copy
+(``sample_copy``), because a second load of a directory read from its
+input files fails while the first is open, and the session-scoped
+``sample_inquiry`` may hold one.
 
 Notes for users opening multiple models simultaneously:
 
@@ -45,13 +42,14 @@ import pywfm
 class TestTwoInquiryInstances:
     """Two IWFMModel instances, both inquiry mode, side by side."""
 
-    def test_distinct_model_ids(self, sample_dir, sample_pp_sim, _ensure_results):
+    def test_distinct_model_ids(self, sample_copy):
         """First instance gets model_id=1, second gets model_id=2."""
         from tests.conftest import _SilentLog
 
-        pp, sim = sample_pp_sim
+        pp = sample_copy / "Preprocessor" / "PreProcessor_MAIN.IN"
+        sim = sample_copy / "Simulation" / "Simulation_MAIN.IN"
         cwd = os.getcwd()
-        os.chdir(sample_dir / "Simulation")
+        os.chdir(sample_copy / "Simulation")
         m1 = m2 = None
         try:
             m1 = _SilentLog(str(pp), str(sim), is_for_inquiry=1)
@@ -70,14 +68,15 @@ class TestTwoInquiryInstances:
                 m1.kill()
             os.chdir(cwd)
 
-    def test_independent_queries_match(self, sample_dir, sample_pp_sim, _ensure_results):
+    def test_independent_queries_match(self, sample_copy):
         """Both instances see the same SampleModel, so introspection getters
         return identical values when called via different model_ids."""
         from tests.conftest import _SilentLog
 
-        pp, sim = sample_pp_sim
+        pp = sample_copy / "Preprocessor" / "PreProcessor_MAIN.IN"
+        sim = sample_copy / "Simulation" / "Simulation_MAIN.IN"
         cwd = os.getcwd()
-        os.chdir(sample_dir / "Simulation")
+        os.chdir(sample_copy / "Simulation")
         m1 = m2 = None
         try:
             m1 = _SilentLog(str(pp), str(sim), is_for_inquiry=1)
@@ -97,7 +96,7 @@ class TestTwoInquiryInstances:
                 m1.kill()
             os.chdir(cwd)
 
-    def test_kill_one_leaves_other_functional(self, sample_dir, sample_pp_sim, _ensure_results):
+    def test_kill_one_leaves_other_functional(self, sample_copy):
         """Killing m1 must not affect m2 — the whole point of handle-based
         slots. A pre-393e02e kernel had a single 'active model' pointer,
         so killing m1 also broke m2; the rewrite fixed that.
@@ -109,9 +108,10 @@ class TestTwoInquiryInstances:
             )
         from tests.conftest import _SilentLog
 
-        pp, sim = sample_pp_sim
+        pp = sample_copy / "Preprocessor" / "PreProcessor_MAIN.IN"
+        sim = sample_copy / "Simulation" / "Simulation_MAIN.IN"
         cwd = os.getcwd()
-        os.chdir(sample_dir / "Simulation")
+        os.chdir(sample_copy / "Simulation")
         m1 = m2 = None
         try:
             m1 = _SilentLog(str(pp), str(sim), is_for_inquiry=1)
