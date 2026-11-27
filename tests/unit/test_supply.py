@@ -181,6 +181,15 @@ def test_component_ratios_persist_through_zero_totals():
                                [[0.0, 1.0], [0.25, 0.75], [0.25, 0.75]])
 
 
+
+def test_component_ratios_delivery_never_negative():
+    # 0.2/0.7 + 0.3/0.7 + 0.2/0.7 rounds to just over 1, so the delivery
+    # remainder would be -2.2e-16; the kernel rejects negative diversions
+    read = np.array([[0.2, 0.3, 0.2, 0.0]])
+    ratios = supply._component_ratios(read)
+    assert ratios[0, -1] == 0.0
+    np.testing.assert_allclose(ratios, [[0.2 / 0.7, 0.3 / 0.7, 0.2 / 0.7, 0.0]])
+
 def test_long_rows_wrap(tmp_path):
     path = tmp_path / "ts.dat"
     supply.write_time_series_file(str(path), np.arange(25.0).reshape(1, 25), ["10/31/1990_24:00"],

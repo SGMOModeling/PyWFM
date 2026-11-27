@@ -280,7 +280,9 @@ def _component_ratios(read):
     """Ratios of a diversion's components (time steps x components, delivery
     last) to their total, as the kernel keeps them: updated at every step
     with a positive total, kept otherwise (0 until the first one, which
-    sends the whole diversion to delivery); delivery takes the remainder."""
+    sends the whole diversion to delivery); delivery takes the remainder,
+    clipped at 0 (when delivery reads 0, the remainder can round to about
+    -1e-16, and the kernel rejects a negative diversion data value)."""
     ratios = np.zeros_like(read)
     current = np.zeros(read.shape[1])
     current[-1] = 1.0
@@ -288,7 +290,7 @@ def _component_ratios(read):
         total = row.sum()
         if total > 0:
             current = row / total
-            current[-1] = 1.0 - current[:-1].sum()
+            current[-1] = max(0.0, 1.0 - current[:-1].sum())
         ratios[t] = current
     return ratios
 
