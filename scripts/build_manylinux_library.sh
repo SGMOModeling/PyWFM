@@ -25,7 +25,7 @@ cmake -S src -B build-wheel -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_Fortran_
   -DIWFM_MONOLITHIC_BUILD=ON -DIWFM_SHARED_RUNTIME=ON \
   -DIWFM_BUILD_SIMULATION=OFF -DIWFM_BUILD_PREPROCESSOR=OFF -DIWFM_BUILD_BUDGET=OFF \
   -DIWFM_BUILD_ZBUDGET=OFF -DIWFM_BUILD_TESTS=OFF -DIWFM_BUILD_DLL=ON \
-  -DCMAKE_SHARED_LINKER_FLAGS="-L/lw/rtlib" > cfg.log 2>&1 || { tail -40 cfg.log; exit 1; }
+  -DIWFM_OPENMP_RUNTIME_DIR=/lw/rtlib > cfg.log 2>&1 || { tail -40 cfg.log; exit 1; }
 cmake --build build-wheel --target IWFM_C_DLL --parallel $(nproc) > build.log 2>&1 || { grep -m5 -B2 -A10 -i "error" build.log; tail -20 build.log; exit 1; }
 SO=$(ls src/Bin/libiwfm_c*.so | head -1); echo "built $SO"
 mkdir -p out && cp "$SO" out/libiwfm_c.so

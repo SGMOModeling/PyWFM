@@ -177,22 +177,25 @@ def _open(target):
 
     # Linux: the dynamic loader ignores sys.prefix, and a pip install puts
     # the Intel runtimes in <prefix>/lib with no RPATH pointing there. Preload
-    # the ones the library needs from there, dependencies first and globally,
-    # so that loading the library resolves against them.
-    if runtime_dir.is_dir():
-        _preload(_runtime_needed(target, runtime_dir, [], set()))
+    # the ones the library needs, dependencies first and globally, so that
+    # loading the library resolves against them. A runtime next to the
+    # library comes first, as on Windows: a build of the library copies
+    # Intel's libiomp5.so beside it, and a conda environment's
+    # lib/libiomp5.so is LLVM libomp.
+    dirs = [d for d in (target.parent, runtime_dir) if d.is_dir()]
+    _preload(_runtime_needed(target, dirs, [], set()))
     return ctypes.CDLL(str(target))
 
 
-def _runtime_needed(path, runtime_dir, found, seen):
-    """Libraries in runtime_dir that ``path`` needs, directly or indirectly,
-    each listed after its own dependencies."""
+def _runtime_needed(path, dirs, found, seen):
+    """Libraries in dirs (the first that has each) that ``path`` needs,
+    directly or indirectly, each listed after its own dependencies."""
     for name in _elf_needed(path):
-        candidate = runtime_dir / name
-        if name in seen or not candidate.is_file():
+        candidate = next((d / name for d in dirs if (d / name).is_file()), None)
+        if name in seen or candidate is None:
             continue
         seen.add(name)
-        _runtime_needed(candidate, runtime_dir, found, seen)
+        _runtime_needed(candidate, dirs, found, seen)
         found.append(candidate)
     return found
 

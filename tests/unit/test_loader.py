@@ -30,5 +30,19 @@ def test_runtime_needed_orders_dependencies_first(tmp_path, monkeypatch):
     for name in deps:
         (tmp_path / name).write_bytes(b"")
     monkeypatch.setattr(_dll, "_elf_needed", lambda p: deps.get(getattr(p, "name", p), []))
-    order = [p.name for p in _dll._runtime_needed("a", tmp_path, [], set())]
+    order = [p.name for p in _dll._runtime_needed("a", [tmp_path], [], set())]
     assert order == ["c", "b"]
+
+
+@pytest.mark.unit
+def test_runtime_next_to_library_comes_first(tmp_path, monkeypatch):
+    # A build copies Intel's libiomp5.so next to the library; the
+    # environment's lib/libiomp5.so may be LLVM libomp and must not win.
+    lib_dir, env_dir = tmp_path / "Bin", tmp_path / "env"
+    lib_dir.mkdir(); env_dir.mkdir()
+    for f in [lib_dir / "libiomp5.so", env_dir / "libiomp5.so", env_dir / "libifcoremt.so.5"]:
+        f.write_bytes(b"")
+    deps = {"libiwfm_c.so": ["libiomp5.so", "libifcoremt.so.5"]}
+    monkeypatch.setattr(_dll, "_elf_needed", lambda p: deps.get(getattr(p, "name", p), []))
+    found = _dll._runtime_needed(lib_dir / "libiwfm_c.so", [lib_dir, env_dir], [], set())
+    assert found == [lib_dir / "libiomp5.so", env_dir / "libifcoremt.so.5"]
