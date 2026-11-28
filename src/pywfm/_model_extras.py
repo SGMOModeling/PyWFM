@@ -213,6 +213,44 @@ class ModelExtrasMixin:
         aquifer. See get_pumping_required."""
         return self._pumping("IW_Model_GetPumpingActual", pump_type)
 
+    def has_pumping_distribution_heads(self):
+        """True if the library can report the heads pumping was split with
+        (get_pumping_distribution_heads)."""
+        return hasattr(self.dll, "IW_Model_GetPumpingDistributionHeads")
+
+    def get_pumping_distribution_heads(self):
+        """Return the groundwater heads the model last split pumping among
+        element nodes with in the current time step.
+
+        Within each layer, IWFM splits an element pump's or a well's pumping
+        among the nodes of its element by vertex area fraction times
+        horizontal hydraulic conductivity times saturated thickness. It
+        splits pumping with the heads at the start of the time step and,
+        with supply adjustment, again with the heads of each adjustment
+        iteration. Call this after the time step is simulated. Needs a model
+        instantiated for simulation and a fork library that has
+        IW_Model_GetPumpingDistributionHeads.
+
+        Returns
+        -------
+        flag : int
+            0 if the split used the heads at the start of the time step,
+            1 otherwise
+        heads : np.ndarray
+            shape (n_nodes, n_layers)
+        """
+        procedure = "IW_Model_GetPumpingDistributionHeads"
+        self._require(procedure)
+        n_nodes, n_layers = self.get_n_nodes(), self.get_n_layers()
+        heads = np.zeros((n_nodes, n_layers), order="F")
+        flag, status = ctypes.c_int(0), ctypes.c_int(0)
+        self._call(procedure, ctypes.byref(ctypes.c_int(n_nodes)),
+                   ctypes.byref(ctypes.c_int(n_layers)), ctypes.byref(flag),
+                   heads.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),
+                   ctypes.byref(status))
+        self._raise_on_error(status)
+        return flag.value, heads
+
     # ------------------------------------------------------------------
     # streams and diversions
     # ------------------------------------------------------------------

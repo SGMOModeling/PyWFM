@@ -123,11 +123,20 @@ frozen_main = freeze_supply_adjustment(sim_file, supplies)   # Simulation_MAIN_f
 ```
 
 The frozen files are written next to the originals with a `_frozen`
-suffix; the originals are not changed. The frozen run reproduces the
-adjusted one within the solver tolerance: on the 2026.0.1848 sample model,
-heads within 0.14 ft over 10 years and budgets within a relative 1e-4, in
-half the time. Re-record when the demands or the stream flow available for
-diversion change.
+suffix; the originals are not changed. The frozen run has the same pumping
+and diversion totals as the adjusted run. IWFM splits each pump's total
+within a layer among its element's nodes by saturated thickness, so the
+split depends on the heads it is made with: a fixed-pumping run uses the
+heads at the start of the time step, supply adjustment those of each
+adjustment iteration. A fork library that has
+`IW_Model_GetPumpingDistributionHeads` lets the record keep those heads,
+and the frozen pumping main file reads them back (`PUMPDIST` 2), so the
+frozen run splits pumping as the adjusted run did. On the 2026.0.1848
+daily sample model the frozen heads are then within 0.002 ft of the
+adjusted ones over 10 years (within the last printed digit with a tight
+solver tolerance), and the run takes half the time. Without those heads
+they are within 0.14 ft. Re-record when the demands or the stream flow
+available for diversion change.
 
 ## Which IWFM library?
 

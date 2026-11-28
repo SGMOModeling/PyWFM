@@ -14,14 +14,36 @@ which cuts the Newton-Raphson iterations of every time step to one pass.
    of the input files that specify those supplies as fixed data and turn
    supply adjustment off, and returns the new simulation main file.
 
-The frozen run reproduces the adjusted run within the solver tolerance as
-long as nothing it is used for changes the water demands or the stream
-flow available for diversion; re-record when it does. Pumping that the
-adjusted run reduced for lack of water in the aquifer is frozen at its
-required (unreduced) value and is reduced again the same way.
+IWFM splits each element pump's and well's pumping among layers by fixed
+factors, and within each layer among the nodes of its element by vertex
+area fraction times horizontal hydraulic conductivity times saturated
+thickness, so that split depends on the heads. A run with fixed pumping
+makes the split once a time step, with the heads at the start of the step;
+supply adjustment makes it again after each adjustment, with the heads of
+the last solution. With a fork library that reports those heads
+(IW_Model_GetPumpingDistributionHeads), the record keeps them
+(``SupplyRecord.distribution_heads``) and the frozen pumping main file
+reads them back (``PUMPDIST`` option 2, ``PUMPDISTFL``), so the frozen run
+splits pumping exactly as the adjusted run did. It then differs from the
+adjusted run only by where the iterative solver stops: on the 2026.0.1848
+daily sample model, heads within 0.002 ft over 10 years with its
+tolerances, and within the last printed digit (0.0001 ft) with STOPC 1e-7.
+Without those heads (an older library) the frozen run splits pumping with
+its own start-of-step heads and its heads were within 0.14 ft.
+
+The frozen run stays that close only as long as nothing it is used for
+changes the water demands or the stream flow available for diversion;
+re-record when it does. The recorded heads hold for the aquifer parameters
+of the recorded run; a run with other parameters still uses them for the
+split, which is then close to, not the same as, what supply adjustment
+would compute. Pumping that the adjusted run reduced for lack of water in
+the aquifer is frozen at its required (unreduced) value and is reduced
+again the same way.
 
 Recording needs the handle-based fork library (IW_Model_GetPumpingRequired,
-IW_Model_GetStrmDiversionDataValues).
+IW_Model_GetStrmDiversionDataValues). The heads take 8 bytes per node and
+layer for every time step that supply adjustment split pumping again, in
+memory while recording and in the frozen heads file.
 
 The frozen data files are ASCII and hold values in model units per
 simulation time step, as the model used them; the original data files may
@@ -62,6 +84,11 @@ class SupplyRecord:
     well_pumping: pd.DataFrame
     diversions: pd.DataFrame
     diversion_data: pd.DataFrame
+    #: per time step, the heads the model last split pumping among element
+    #: nodes with: None if it used the heads at the start of the time step,
+    #: otherwise an array (n_nodes, n_layers). None for the whole record if
+    #: the library can't report them.
+    distribution_heads: list = None
 
 
 def record_adjusted_supplies(model, progress=None):
@@ -83,6 +110,7 @@ def record_adjusted_supplies(model, progress=None):
     well_ids = list(model.get_well_ids()) if model.get_n_wells() else []
     div_ids = list(model.get_diversion_ids()) if model.get_n_diversions() else []
     dates, elem, wells, divs, div_data = [], [], [], [], []
+    dist_heads = [] if (elem_ids or well_ids) and model.has_pumping_distribution_heads() else None
     # The same order as IW_Model_SimulateAll
     while True:
         model.advance_time()
@@ -93,6 +121,9 @@ def record_adjusted_supplies(model, progress=None):
             elem.append(model.get_pumping_required("element_pumps"))
         if well_ids:
             wells.append(model.get_pumping_required("wells"))
+        if dist_heads is not None:
+            flag, heads = model.get_pumping_distribution_heads()
+            dist_heads.append(heads if flag else None)
         if div_ids:
             divs.append(model.get_stream_required_diversions())
             div_data.append(model.get_stream_diversion_data_values())
@@ -109,7 +140,34 @@ def record_adjusted_supplies(model, progress=None):
 
     n_data = len(div_data[0]) if div_data else 0
     return SupplyRecord(frame(elem, elem_ids), frame(wells, well_ids), frame(divs, div_ids),
-                        frame(div_data, list(range(1, n_data + 1))))
+                        frame(div_data, list(range(1, n_data + 1))), dist_heads)
+
+
+def write_pumping_distribution_heads(path, time_stamps, heads, shape):
+    """Write the heads to split pumping with, for PUMPDIST option 2.
+
+    Fortran stream binary, native byte order (see Class_BasePumpDist.f90 in
+    the fork): INTEGER(4) format version 1, number of nodes, number of
+    layers; then for each time step INTEGER(4) time step number,
+    CHARACTER(16) time stamp, INTEGER(4) flag and, if the flag is 1,
+    REAL(8) heads(nodes, layers) in column-major order.
+
+    Parameters
+    ----------
+    heads : list
+        per time step, None (the run splits pumping with its own
+        start-of-step heads) or an array of shape ``shape``
+    shape : tuple
+        (n_nodes, n_layers)
+    """
+    with open(path, "wb") as f:
+        np.array([1, shape[0], shape[1]], dtype=np.int32).tofile(f)
+        for step, (stamp, h) in enumerate(zip(time_stamps, heads), start=1):
+            np.array([step], dtype=np.int32).tofile(f)
+            f.write(str(stamp).ljust(16)[:16].encode("ascii"))
+            np.array([0 if h is None else 1], dtype=np.int32).tofile(f)
+            if h is not None:
+                np.asarray(h, dtype=np.float64).reshape(shape).T.tofile(f)
 
 
 # ----------------------------------------------------------------------
@@ -162,6 +220,30 @@ def _find_labelled(lines, label):
         if sep and label.upper() in comment.upper():
             return i, value.strip()
     raise ValueError(f"no entry labelled '{label}' found")
+
+
+def _set_pumping_distribution(lines, option, file_value):
+    """Pumping main file lines with the PUMPDIST option and PUMPDISTFL file
+    (fork entries read after PUMPOUTFL) set; a blank PUMPOUTFL is added if
+    the file has none."""
+    def tag(line):
+        value, sep, comment = line.partition("/")
+        return comment.split()[0].upper() if sep and comment.split() else ""
+
+    lines = [line for line in lines
+             if _is_comment(line) or tag(line) not in ("PUMPDIST", "PUMPDISTFL")]
+    try:
+        i, _ = _find_tagged(lines, "PUMPOUTFL")
+    except ValueError:
+        lines.append(f"    {'':<32s} / PUMPOUTFL")
+        i = len(lines) - 1
+    new = ["C  PUMPDIST   ; Heads to split pumping among the nodes of an element with",
+           "C                (0: latest solution, as IWFM; 1: start of the time step;",
+           "C                 2: read from PUMPDISTFL); written by pywfm.supply",
+           "C  PUMPDISTFL ; File of heads recorded from the supply adjustment run",
+           f"    {str(option):<32s} / PUMPDIST",
+           f"    {file_value:<32s} / PUMPDISTFL"]
+    return lines[:i + 1] + new + lines[i + 1:]
 
 
 def _replace_value(line, new_value):
@@ -410,6 +492,15 @@ def freeze_supply_adjustment(simulation_main_file, record, suffix="_frozen"):
                                "Pumping recorded from a supply adjustment run", "NCOLPUMP")
         written.append(path)
         pump_lines[i] = _replace_value(pump_lines[i], _frozen_name(value, suffix))
+        # The heads the adjusted run split pumping among element nodes with
+        heads = record.distribution_heads
+        recorded = [h for h in heads if h is not None] if heads is not None else []
+        if recorded:
+            dist_value = os.path.splitext(_frozen_name(pump_value, suffix))[0] + "_PumpDistHeads.bin"
+            path = _resolve(sim_dir, dist_value)
+            write_pumping_distribution_heads(path, stamps, heads, recorded[0].shape)
+            written.append(path)
+            pump_lines = _set_pumping_distribution(pump_lines, 2, dist_value)
         save(pump_value, pump_lines)
         gw_lines[pump_index] = _replace_value(gw_lines[pump_index], _frozen_name(pump_value, suffix))
         save(gw_value, gw_lines)

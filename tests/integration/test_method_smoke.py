@@ -730,6 +730,8 @@ DEFERRED: dict[str, list[str]] = {
     "simulation_state": [
         "get_pumping_required",
         "get_pumping_actual",
+        "get_pumping_distribution_heads",
+        "has_pumping_distribution_heads",
         "get_stream_bypass_inflows",
         "get_stream_net_bypass_inflows",
         "get_stream_evaporation",

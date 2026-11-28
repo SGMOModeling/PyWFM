@@ -232,5 +232,10 @@ class TestSimulationState:
                 # actual pumping never exceeds the requirement
                 assert (np.abs(act) <= np.abs(req) * (1 + 1e-12) + 1e-9).all()
             assert len(m.get_stream_diversion_data_values()) >= n_divs
+        if m.has_pumping_distribution_heads():
+            flag, heads = m.get_pumping_distribution_heads()
+            assert flag in (0, 1)
+            assert heads.shape == (m.get_n_nodes(), m.get_n_layers())
+            assert np.isfinite(heads).all() and heads.any()
         m.print_results()
         m.advance_state()

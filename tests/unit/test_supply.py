@@ -198,3 +198,59 @@ def test_long_rows_wrap(tmp_path):
     assert len(lines) == 3 and lines[1].startswith(" ")
     values = [float(v) for ln in lines for v in ln.split()[(1 if ln[0] != " " else 0):]]
     assert values == list(range(25))
+
+
+def test_distribution_heads_written_and_selected(tmp_path):
+    sim = _model(tmp_path, DIVER_SPECS_42)
+    heads = np.arange(6, dtype=float).reshape(3, 2)       # 3 nodes, 2 layers
+    record = _record([1, 2])
+    record.distribution_heads = [None, heads]
+    freeze_supply_adjustment(str(sim), record)
+    lines = (tmp_path / "GW/Pump_MAIN_frozen.dat").read_text().splitlines()
+    data = _entries(lines)
+    assert [tag for tag, _ in data][-3:] == ["PUMPOUTFL", "PUMPDIST", "PUMPDISTFL"]
+    assert data[-2][1] == "2"
+    assert data[-1][1] == r"GW\Pump_MAIN_frozen_PumpDistHeads.bin"
+    raw = (tmp_path / "GW/Pump_MAIN_frozen_PumpDistHeads.bin").read_bytes()
+    assert list(np.frombuffer(raw[:12], dtype=np.int32)) == [1, 3, 2]
+    # step 1: no heads; step 2: heads in column-major order
+    pos = 12
+    assert np.frombuffer(raw[pos:pos + 4], dtype=np.int32)[0] == 1
+    assert raw[pos + 4:pos + 20].decode() == "10/31/1990_24:00"
+    assert np.frombuffer(raw[pos + 20:pos + 24], dtype=np.int32)[0] == 0
+    pos += 24
+    assert np.frombuffer(raw[pos:pos + 4], dtype=np.int32)[0] == 2
+    assert np.frombuffer(raw[pos + 20:pos + 24], dtype=np.int32)[0] == 1
+    values = np.frombuffer(raw[pos + 24:], dtype=np.float64)
+    assert np.array_equal(values, heads.T.ravel())
+
+
+def test_no_distribution_heads_leaves_pumping_main(tmp_path):
+    sim = _model(tmp_path, DIVER_SPECS_42)
+    record = _record([1, 2])
+    record.distribution_heads = [None, None]
+    freeze_supply_adjustment(str(sim), record)
+    assert "PUMPDIST" not in (tmp_path / "GW/Pump_MAIN_frozen.dat").read_text()
+
+
+def _entries(lines):
+    """(tag, value) of the data lines that have a '/ TAG' comment."""
+    out = []
+    for i in supply._data_lines(lines):
+        value, sep, comment = lines[i].partition("/")
+        if sep and comment.split():
+            out.append((comment.split()[0], value.strip()))
+    return out
+
+
+def test_distribution_entries_replace_existing():
+    lines = PUMP_MAIN.splitlines() + ["    1     / PUMPDIST", "    x.bin / PUMPDISTFL"]
+    data = _entries(supply._set_pumping_distribution(lines, 2, "y.bin"))
+    assert data[-3:] == [("PUMPOUTFL", r"..\Results\Pumping.out"), ("PUMPDIST", "2"),
+                         ("PUMPDISTFL", "y.bin")]
+
+
+def test_distribution_entries_add_blank_output_entry():
+    lines = PUMP_MAIN.splitlines()[:-1]          # no PUMPOUTFL
+    data = _entries(supply._set_pumping_distribution(lines, 2, "y.bin"))
+    assert data[-3:] == [("PUMPOUTFL", ""), ("PUMPDIST", "2"), ("PUMPDISTFL", "y.bin")]
