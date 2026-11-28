@@ -54,7 +54,7 @@ NO_MODEL_ID = frozenset(
 # Re-entrant because some wrappers call other wrappers.
 ACTIVE_MODEL_LOCK = threading.RLock()
 
-_lock = threading.Lock()
+_lock = threading.RLock()   # load_dll holds it while starting a worker
 _dll = None
 _path = None
 _abi = None
@@ -132,10 +132,12 @@ def load_dll(path=None):
             target = find_library().resolve()
         elif not target.is_file():
             raise FileNotFoundError(f"IWFM library not found: {target}")
-        dll = _open(target)
+        # The version checks run on a worker thread too: a thread that has
+        # run library code must not end (see _Worker).
+        dll = LargeStackLibrary(_open(target))
         _abi = _classify(dll, target)
         _core_version = _version(dll)
-        _dll, _path = LargeStackLibrary(dll), target
+        _dll, _path = dll, target
         return _dll
 
 
@@ -307,28 +309,47 @@ def start_large_stack_thread(target, name):
     return thread
 
 
+# Request queues of idle worker threads, whose calling thread has ended.
+_idle_workers = []
+_n_workers = 0
+
+
 class _Worker:
-    """A large-stack thread that runs library calls for one calling thread."""
+    """A large-stack thread that runs library calls for one calling thread.
+
+    A worker thread never ends. When its calling thread ends, it waits for
+    the next thread that needs one. The OpenMP runtime the library is built
+    with (LLVM libomp, conda-forge llvm-openmp 23.1 and earlier) crashes when
+    a thread that ran library code ends after a large model was killed: its
+    per-thread cleanup (__kmp_finalize_bget) reads an allocator pool block
+    that __kmp_free_fast_memory has already freed. Python ends such a thread
+    at interpreter exit (0xC0000005 / SIGSEGV after the script finishes).
+    A thread still running when the process exits is not cleaned up.
+    """
 
     def __init__(self):
-        requests = self.requests = queue.SimpleQueue()
-        # The thread holds only the queue, so this object is freed (and the
-        # thread told to stop) when the calling thread ends.
-        start_large_stack_thread(lambda: _Worker._serve(requests),
-                                 f"pywfm-library-{threading.get_ident()}")
+        global _n_workers
+        with _lock:
+            requests = _idle_workers.pop() if _idle_workers else None
+            if requests is None:
+                _n_workers += 1
+                name = f"pywfm-library-{_n_workers}"
+        if requests is None:
+            requests = queue.SimpleQueue()
+            # The thread holds only the queue, so this object is freed when
+            # the calling thread ends.
+            start_large_stack_thread(lambda: _Worker._serve(requests), name)
+        self.requests = requests
 
     @staticmethod
     def _serve(requests):
         while True:
-            request = requests.get()
-            if request is None:
-                return
-            fn, args, done, outcome = request
+            fn, args, done, outcome = requests.get()
             try:
                 outcome.append((True, fn(*args)))
             except BaseException as exc:
                 outcome.append((False, exc))
-            del request, fn, args
+            del fn, args
             done.set()
 
     def call(self, fn, args):
@@ -342,8 +363,10 @@ class _Worker:
         raise value
 
     def __del__(self):
-        # The calling thread has ended (its thread-local storage was freed).
-        self.requests.put(None)
+        # The calling thread has ended (its thread-local storage was freed):
+        # keep the thread for the next calling thread (list.append needs no
+        # lock, and this can run during interpreter shutdown).
+        _idle_workers.append(self.requests)
 
 
 def _worker():

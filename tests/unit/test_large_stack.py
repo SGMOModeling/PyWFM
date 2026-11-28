@@ -1,5 +1,6 @@
 """Library procedures run on a large-stack thread (pywfm._dll.LargeStackLibrary)."""
 import threading
+import time
 
 import pytest
 
@@ -48,14 +49,30 @@ def test_one_worker_per_calling_thread(lib):
     assert fake.threads[2] is not fake.threads[0]
 
 
-@pytest.mark.unit
-def test_worker_stops_when_its_thread_ends(lib):
-    fake, wrapped = lib
-    other = threading.Thread(target=wrapped.IW_Where)
+def _call_from_new_thread(wrapped):
+    """Call IW_Where from a thread that then ends; return its worker's queue."""
+    seen = []
+    other = threading.Thread(target=lambda: (wrapped.IW_Where(), seen.append(_dll._worker().requests)))
     other.start()
     other.join()
-    fake.threads[0].join(timeout=5)
-    assert not fake.threads[0].is_alive()
+    deadline = time.monotonic() + 5
+    while seen[0] not in _dll._idle_workers and time.monotonic() < deadline:
+        time.sleep(0.01)
+    return seen[0]
+
+
+@pytest.mark.unit
+def test_worker_is_kept_for_the_next_thread(lib):
+    """A worker thread never ends (the OpenMP runtime crashes when a thread
+    that ran library code ends, see _dll._Worker): when its calling thread
+    ends it is reused by the next one."""
+    fake, wrapped = lib
+    first = _call_from_new_thread(wrapped)
+    assert first in _dll._idle_workers
+    second = _call_from_new_thread(wrapped)
+    assert second is first
+    assert fake.threads[0] is fake.threads[1]
+    assert fake.threads[0].is_alive()
 
 
 @pytest.mark.unit
