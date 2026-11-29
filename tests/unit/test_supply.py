@@ -116,6 +116,25 @@ def test_element_pumps_get_own_columns(tmp_path):
     assert [float(v) for v in first] == [-5.0, 0.0, -2.5, -1.0, -1.0]
 
 
+def test_pumping_keeps_original_conversion_factor(tmp_path):
+    """The pumping output is written in the units of the pumping data file,
+    so the frozen file keeps the original FACTPUMP and divides by it."""
+    sim = _model(tmp_path, DIVER_SPECS_42)
+    (tmp_path / "GW/TSPumping.dat").write_text(
+        "C  pumping in acre-feet\n     5     / NCOLPUMP\n     43560.00     / FACTPUMP\n"
+        "     1     / NSPPUMP\n     0     / NFQPUMP\n           / DSSFL\n", encoding="latin-1")
+    record = _record([1, 2])
+    record.element_pumping.iloc[0, 0] = -43560.0 * 2.5
+    freeze_supply_adjustment(str(sim), record)
+    lines = (tmp_path / "GW/TSPumping_frozen.dat").read_text().splitlines()
+    assert [ln.split()[0] for ln in lines if "/ FACTPUMP" in ln] == ["43560.00"]
+    first = [ln for ln in lines if ln.startswith("10/31/1990_24:00")][0].split()[1:]
+    # the model multiplies by FACTPUMP and gets the recorded values back
+    values = [float(v) * 43560.0 for v in first]
+    assert values == pytest.approx([-43560.0 * 2.5, 0.0, -2.5, -1.0, -1.0], rel=1e-15)
+    assert float(first[0]) == -2.5
+
+
 def test_records_are_matched_by_position(tmp_path):
     """Element pumping IDs may repeat (C2VSimFG: an element's ag and urban
     pumping share its ID), so records are matched by position."""

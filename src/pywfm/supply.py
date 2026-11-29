@@ -45,9 +45,12 @@ IW_Model_GetStrmDiversionDataValues). The heads take 8 bytes per node and
 layer for every time step that supply adjustment split pumping again, in
 memory while recording and in the frozen heads file.
 
-The frozen data files are ASCII and hold values in model units per
-simulation time step, as the model used them; the original data files may
-be ASCII or DSS. The frozen diversion data file keeps every original column
+The frozen data files are ASCII and hold values per simulation time step,
+as the model used them; the original data files may be ASCII or DSS. The
+frozen pumping file keeps the original's conversion factor (FACTPUMP), so
+the pumping output file, which IWFM writes in the units of the pumping data
+file, is in the same units as in the original run; the diversion data file
+is in model units (factor 1). The frozen diversion data file keeps every original column
 (bypasses may refer to them) and adds one column per diversion. Each
 element pump and well gets its own pumping column, because records sharing
 a column split its value; those with no pumping share one zero column.
@@ -295,18 +298,27 @@ def _pumping_columns(data):
 
 
 def write_time_series_file(path, data, time_stamps, title, n_column_label="NCOL",
-                           per_line=10):
+                           per_line=10, factor="1.0"):
     """Write an ASCII IWFM time series data file (pumping or diversions).
 
-    Values are written in model units (conversion factor 1), one row per
-    time stamp, ``per_line`` values per line.
+    ``data`` is in model units per time step. It is written divided by
+    ``factor`` (the conversion factor entry, as text), so the model reads
+    it back in model units; one row per time stamp, ``per_line`` values per
+    line. With a factor other than 1, the model's value times the factor
+    can differ from ``data`` in the last bit (relative 2e-16; about 1 value
+    in 7 with 43560, which no written value avoids).
     """
     tag = n_column_label[4:] if n_column_label.startswith("NCOL") else ""
+    scale = float(factor)
+    if scale != 1.0:
+        data = np.asarray(data, dtype=float) / scale
+    units = ("model units" if scale == 1.0
+             else f"model units divided by FACT{tag} ({factor})") + " per time step"
     lines = [f"C  {title}",
-             "C  Written by pywfm (pywfm.supply); values in model units per time step",
+             f"C  Written by pywfm (pywfm.supply); values in {units}",
              "C",
              f"    {data.shape[1]:<30d} / {n_column_label}",
-             f"    {'1.0':<30s} / FACT{tag}",
+             f"    {factor:<30s} / FACT{tag}",
              f"    {'1':<30s} / NSP{tag}",
              f"    {'0':<30s} / NFQ{tag}",
              f"    {'':<30s} / DSSFL"]
@@ -316,6 +328,18 @@ def write_time_series_file(path, data, time_stamps, title, n_column_label="NCOL"
             head = t if k == 0 else " " * len(t)
             lines.append(head + "   " + "  ".join(values[k:k + per_line]))
     _write(path, lines)
+
+
+def _conversion_factor(path, tag):
+    """The conversion factor entry (e.g. FACTPUMP) of a time series data
+    file, as written; "1.0" if the file or the entry can't be read."""
+    try:
+        _, value = _find_tagged(_read(path), tag)
+        if float(value) > 0:
+            return value
+    except (OSError, ValueError):
+        pass
+    return "1.0"
 
 
 def _check_count(what, n_file, n_record):
@@ -488,8 +512,12 @@ def freeze_supply_adjustment(simulation_main_file, record, suffix="_frozen"):
             pump_lines[i] = _replace_value(pump_lines[i], _frozen_name(value, suffix))
         i, value = _find_tagged(pump_lines, "PUMPFL")
         path = _resolve(sim_dir, _frozen_name(value, suffix))
+        # The original file's factor, so the pumping output (written in the
+        # units of the pumping data file) keeps the original run's units
+        factor = _conversion_factor(_resolve(sim_dir, value), "FACTPUMP")
         write_time_series_file(path, unique, stamps,
-                               "Pumping recorded from a supply adjustment run", "NCOLPUMP")
+                               "Pumping recorded from a supply adjustment run", "NCOLPUMP",
+                               factor=factor)
         written.append(path)
         pump_lines[i] = _replace_value(pump_lines[i], _frozen_name(value, suffix))
         # The heads the adjusted run split pumping among element nodes with
