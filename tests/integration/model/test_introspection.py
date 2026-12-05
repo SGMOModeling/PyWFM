@@ -95,3 +95,15 @@ class TestBypassDiversionIntrospection:
     def test_diversion_ids_count_matches_n_diversions(self, sample_inquiry):
         n = sample_inquiry.get_n_diversions()
         assert len(sample_inquiry.get_diversion_ids()) == n
+
+
+@pytest.mark.integration
+class TestNamesByLocationType:
+    """Names of the location types the library names, one per location."""
+
+    @pytest.mark.parametrize("location_type_id,count", [
+        (15, "get_n_bypasses"), (16, "get_n_diversions"), (18, None)])
+    def test_names_count(self, sample_inquiry, location_type_id, count):
+        n = (getattr(sample_inquiry, count)() if count
+             else sample_inquiry._get_n_locations(location_type_id))
+        assert len(sample_inquiry._get_names(location_type_id)) == n

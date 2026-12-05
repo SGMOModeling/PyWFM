@@ -3041,10 +3041,10 @@ class IWFMModel(ModelBudgetMixin, ModelExtrasMixin, IWFMMiscellaneous):
         IWFMModel.get_stream_gain_from_lakes : Return gain from lakes for every stream node for the current timestep
         IWFMModel.get_actual_stream_diversions_at_some_locations : Return actual diversion amounts for a list of diversions during a model simulation
         """
-        if not hasattr(self.dll, "IW_Model_GetStrmGainFromLakes"):
+        if not hasattr(self.dll, "IW_Model_GetStrmNetBypassInflows"):
             raise AttributeError(
                 'IWFM API does not have "{}" procedure. '
-                "Check for an updated version".format("IW_Model_GetStrmGainFromLakes")
+                "Check for an updated version".format("IW_Model_GetStrmNetBypassInflows")
             )
 
         # get number of stream nodes in the model
@@ -3062,7 +3062,7 @@ class IWFMModel(ModelBudgetMixin, ModelExtrasMixin, IWFMMiscellaneous):
         status = ctypes.c_int(0)
 
         self._call(
-            "IW_Model_GetStrmGainFromLakes",
+            "IW_Model_GetStrmNetBypassInflows",
             ctypes.byref(n_stream_nodes),
             ctypes.byref(bypass_inflow_conversion_factor),
             net_bypass_inflow,
@@ -4744,7 +4744,10 @@ class IWFMModel(ModelBudgetMixin, ModelExtrasMixin, IWFMMiscellaneous):
         stream_node_indices = np.array(stream_node_indices)
         stream_node_ids = self.get_stream_node_ids()
 
-        return stream_node_ids[stream_node_indices - 1]
+        # export node index 0: the bypass takes water from outside the model (ID 0)
+        return np.where(
+            stream_node_indices > 0, stream_node_ids[np.maximum(stream_node_indices, 1) - 1], 0
+        )
 
     def get_bypass_exports_destinations(self, bypass_list):
         """
@@ -4854,7 +4857,12 @@ class IWFMModel(ModelBudgetMixin, ModelExtrasMixin, IWFMMiscellaneous):
         destination_indices = np.array(destination_indices)
 
         # convert stream node indices to stream node IDs
-        export_stream_nodes = stream_node_ids[export_stream_node_indices - 1]
+        # export node index 0: the bypass takes water from outside the model (ID 0)
+        export_stream_nodes = np.where(
+            export_stream_node_indices > 0,
+            stream_node_ids[np.maximum(export_stream_node_indices, 1) - 1],
+            0,
+        )
 
         # convert destination indices to destination IDs for each destination type
         destination_ids = []
@@ -4866,9 +4874,9 @@ class IWFMModel(ModelBudgetMixin, ModelExtrasMixin, IWFMMiscellaneous):
             elif dest_type == 2:
                 destination_ids.append(element_ids[destination_indices[i] - 1])
             elif dest_type == 3:
-                destination_ids.append(lake_ids[destination_types[i] - 1])
+                destination_ids.append(lake_ids[destination_indices[i] - 1])
             elif dest_type == 4:
-                destination_ids.append(subregion_ids[destination_types[i] - 1])
+                destination_ids.append(subregion_ids[destination_indices[i] - 1])
 
         destination_ids = np.array(destination_ids)
 
@@ -8836,6 +8844,19 @@ class IWFMModel(ModelBudgetMixin, ModelExtrasMixin, IWFMMiscellaneous):
 
         elif location_type_id.value in [9, 10, 12]:
             num_names = ctypes.c_int(self._get_n_hydrographs(location_type_id.value))
+        elif location_type_id.value == 15:
+            num_names = ctypes.c_int(self.get_n_bypasses())
+
+        elif location_type_id.value == 16:
+            num_names = ctypes.c_int(self.get_n_diversions())
+
+        elif location_type_id.value == 18:
+            num_names = ctypes.c_int(self._get_n_locations(18))
+
+        else:
+            raise ValueError(
+                "location_type_id {} has no names in IWFM".format(location_type_id.value)
+            )
 
         # initialize output variables
         delimiter_position_array = (ctypes.c_int * num_names.value)()

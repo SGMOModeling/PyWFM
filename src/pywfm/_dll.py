@@ -368,8 +368,11 @@ class _Worker:
     def __del__(self):
         # The calling thread has ended (its thread-local storage was freed):
         # keep the thread for the next calling thread (list.append needs no
-        # lock, and this can run during interpreter shutdown).
-        _idle_workers.append(self.requests)
+        # lock, and this can run during interpreter shutdown). Nothing to keep
+        # when __init__ failed (e.g. "can't start new thread").
+        requests = getattr(self, "requests", None)
+        if requests is not None:
+            _idle_workers.append(requests)
 
 
 def _worker():
