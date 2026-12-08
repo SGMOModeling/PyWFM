@@ -1,7 +1,7 @@
 from pywfm.exceptions import IWFMError
 from pywfm._dll import load_dll, get_dll, dll_path, find_library, abi, core_version
 
-__version__ = "1.0.0rc1"
+__version__ = "1.0.0rc2"
 
 from pywfm.model import IWFMModel
 from pywfm.budget import IWFMBudget
