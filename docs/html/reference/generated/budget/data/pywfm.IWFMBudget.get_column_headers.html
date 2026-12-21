@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=310747eb" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -702,27 +702,27 @@ e.g. subregion id, stream reach id, etc.</p></li>
 </dd>
 </dl>
 <p class="rubric">Example</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pywfm</span> <span class="kn">import</span> <span class="n">IWFMBudget</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">bud_file</span> <span class="o">=</span> <span class="s1">&#39;../Results/GW.hdf&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pywfm</span><span class="w"> </span><span class="kn">import</span> <span class="n">IWFMBudget</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bud_file</span> <span class="o">=</span> <span class="s1">'../Results/GW.hdf'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">gw_bud</span> <span class="o">=</span> <span class="n">IWFMBudget</span><span class="p">(</span><span class="n">bud_file</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">gw_bud</span><span class="o">.</span><span class="n">get_column_headers</span><span class="p">()</span>
-<span class="go">[&#39;Time&#39;,</span>
-<span class="go"> &#39;Percolation&#39;,</span>
-<span class="go"> &#39;Beginning Storage (+)&#39;,</span>
-<span class="go"> &#39;Ending Storage (-)&#39;,</span>
-<span class="go"> &#39;Deep Percolation (+)&#39;,</span>
-<span class="go"> &#39;Gain from Stream (+)&#39;,</span>
-<span class="go"> &#39;Recharge (+)&#39;,</span>
-<span class="go"> &#39;Gain from Lake (+)&#39;,</span>
-<span class="go"> &#39;Boundary Inflow (+)&#39;,</span>
-<span class="go"> &#39;Subsidence (+)&#39;,</span>
-<span class="go"> &#39;Subsurface Irrigation (+)&#39;,</span>
-<span class="go"> &#39;Tile Drain Outflow (-)&#39;,</span>
-<span class="go"> &#39;Pumping (-)&#39;,</span>
-<span class="go"> &#39;Outflow to Root Zone (-)&#39;,</span>
-<span class="go"> &#39;Net Subsurface Inflow (+)&#39;,</span>
-<span class="go"> &#39;Discrepancy (=)&#39;,</span>
-<span class="go"> &#39;Cumulative Subsidence&#39;]</span>
+<span class="go">['Time',</span>
+<span class="go"> 'Percolation',</span>
+<span class="go"> 'Beginning Storage (+)',</span>
+<span class="go"> 'Ending Storage (-)',</span>
+<span class="go"> 'Deep Percolation (+)',</span>
+<span class="go"> 'Gain from Stream (+)',</span>
+<span class="go"> 'Recharge (+)',</span>
+<span class="go"> 'Gain from Lake (+)',</span>
+<span class="go"> 'Boundary Inflow (+)',</span>
+<span class="go"> 'Subsidence (+)',</span>
+<span class="go"> 'Subsurface Irrigation (+)',</span>
+<span class="go"> 'Tile Drain Outflow (-)',</span>
+<span class="go"> 'Pumping (-)',</span>
+<span class="go"> 'Outflow to Root Zone (-)',</span>
+<span class="go"> 'Net Subsurface Inflow (+)',</span>
+<span class="go"> 'Discrepancy (=)',</span>
+<span class="go"> 'Cumulative Subsidence']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">gw_bud</span><span class="o">.</span><span class="n">close_budget_file</span><span class="p">()</span>
 </pre></div>
 </div>

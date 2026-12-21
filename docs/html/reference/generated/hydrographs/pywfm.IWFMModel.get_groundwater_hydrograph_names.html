@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=310747eb" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -707,53 +707,53 @@ specified in an IWFM model</p>
 </dl>
 </div>
 <p class="rubric">Example</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pywfm</span> <span class="kn">import</span> <span class="n">IWFMModel</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">pp_file</span> <span class="o">=</span> <span class="s1">&#39;../Preprocessor/PreProcessor_MAIN.IN&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sim_file</span> <span class="o">=</span> <span class="s1">&#39;Simulation_MAIN.IN&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pywfm</span><span class="w"> </span><span class="kn">import</span> <span class="n">IWFMModel</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pp_file</span> <span class="o">=</span> <span class="s1">'../Preprocessor/PreProcessor_MAIN.IN'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sim_file</span> <span class="o">=</span> <span class="s1">'Simulation_MAIN.IN'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">IWFMModel</span><span class="p">(</span><span class="n">pp_file</span><span class="p">,</span> <span class="n">sim_file</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">get_groundwater_hydrograph_names</span><span class="p">()</span>
-<span class="go">[&#39;GWHyd1&#39;,</span>
-<span class="go"> &#39;GWHyd2&#39;,</span>
-<span class="go"> &#39;GWHyd3&#39;,</span>
-<span class="go"> &#39;GWHyd4&#39;,</span>
-<span class="go"> &#39;GWHyd5&#39;,</span>
-<span class="go"> &#39;GWHyd6&#39;,</span>
-<span class="go"> &#39;GWHyd7&#39;,</span>
-<span class="go"> &#39;GWHyd8&#39;,</span>
-<span class="go"> &#39;GWHyd9&#39;,</span>
-<span class="go"> &#39;GWHyd10&#39;,</span>
-<span class="go"> &#39;GWHyd11&#39;,</span>
-<span class="go"> &#39;GWHyd12&#39;,</span>
-<span class="go"> &#39;GWHyd13&#39;,</span>
-<span class="go"> &#39;GWHyd14&#39;,</span>
-<span class="go"> &#39;GWHyd15&#39;,</span>
-<span class="go"> &#39;GWHyd16&#39;,</span>
-<span class="go"> &#39;GWHyd17&#39;,</span>
-<span class="go"> &#39;GWHyd18&#39;,</span>
-<span class="go"> &#39;GWHyd19&#39;,</span>
-<span class="go"> &#39;GWHyd20&#39;,</span>
-<span class="go"> &#39;GWHyd21&#39;,</span>
-<span class="go"> &#39;GWHyd22&#39;,</span>
-<span class="go"> &#39;GWHyd23&#39;,</span>
-<span class="go"> &#39;GWHyd24&#39;,</span>
-<span class="go"> &#39;GWHyd25&#39;,</span>
-<span class="go"> &#39;GWHyd26&#39;,</span>
-<span class="go"> &#39;GWHyd27&#39;,</span>
-<span class="go"> &#39;GWHyd28&#39;,</span>
-<span class="go"> &#39;GWHyd29&#39;,</span>
-<span class="go"> &#39;GWHyd30&#39;,</span>
-<span class="go"> &#39;GWHyd31&#39;,</span>
-<span class="go"> &#39;GWHyd32&#39;,</span>
-<span class="go"> &#39;GWHyd33&#39;,</span>
-<span class="go"> &#39;GWHyd34&#39;,</span>
-<span class="go"> &#39;GWHyd35&#39;,</span>
-<span class="go"> &#39;GWHyd36&#39;,</span>
-<span class="go"> &#39;GWHyd37&#39;,</span>
-<span class="go"> &#39;GWHyd38&#39;,</span>
-<span class="go"> &#39;GWHyd39&#39;,</span>
-<span class="go"> &#39;GWHyd40&#39;,</span>
-<span class="go"> &#39;GWHyd41&#39;,</span>
-<span class="go"> &#39;GWHyd42&#39;]</span>
+<span class="go">['GWHyd1',</span>
+<span class="go"> 'GWHyd2',</span>
+<span class="go"> 'GWHyd3',</span>
+<span class="go"> 'GWHyd4',</span>
+<span class="go"> 'GWHyd5',</span>
+<span class="go"> 'GWHyd6',</span>
+<span class="go"> 'GWHyd7',</span>
+<span class="go"> 'GWHyd8',</span>
+<span class="go"> 'GWHyd9',</span>
+<span class="go"> 'GWHyd10',</span>
+<span class="go"> 'GWHyd11',</span>
+<span class="go"> 'GWHyd12',</span>
+<span class="go"> 'GWHyd13',</span>
+<span class="go"> 'GWHyd14',</span>
+<span class="go"> 'GWHyd15',</span>
+<span class="go"> 'GWHyd16',</span>
+<span class="go"> 'GWHyd17',</span>
+<span class="go"> 'GWHyd18',</span>
+<span class="go"> 'GWHyd19',</span>
+<span class="go"> 'GWHyd20',</span>
+<span class="go"> 'GWHyd21',</span>
+<span class="go"> 'GWHyd22',</span>
+<span class="go"> 'GWHyd23',</span>
+<span class="go"> 'GWHyd24',</span>
+<span class="go"> 'GWHyd25',</span>
+<span class="go"> 'GWHyd26',</span>
+<span class="go"> 'GWHyd27',</span>
+<span class="go"> 'GWHyd28',</span>
+<span class="go"> 'GWHyd29',</span>
+<span class="go"> 'GWHyd30',</span>
+<span class="go"> 'GWHyd31',</span>
+<span class="go"> 'GWHyd32',</span>
+<span class="go"> 'GWHyd33',</span>
+<span class="go"> 'GWHyd34',</span>
+<span class="go"> 'GWHyd35',</span>
+<span class="go"> 'GWHyd36',</span>
+<span class="go"> 'GWHyd37',</span>
+<span class="go"> 'GWHyd38',</span>
+<span class="go"> 'GWHyd39',</span>
+<span class="go"> 'GWHyd40',</span>
+<span class="go"> 'GWHyd41',</span>
+<span class="go"> 'GWHyd42']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">kill</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">close_log_file</span><span class="p">()</span>
 </pre></div>

@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=310747eb" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -361,14 +361,14 @@ document.write(`
 <p><strong>Description:</strong> This tutorial walks a user of pywfm through how to run the IWFM Sample Model from python</p>
 <section id="getting-started">
 <h2>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h2>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">pywfm</span> <span class="kn">import</span> <span class="n">IWFMModel</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pywfm</span><span class="w"> </span><span class="kn">import</span> <span class="n">IWFMModel</span>
 </pre></div>
 </div>
 </section>
 <section id="create-a-function-to-perform-the-simulation">
 <h2>Create a Function to Perform the Simulation<a class="headerlink" href="#create-a-function-to-perform-the-simulation" title="Link to this heading">#</a></h2>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">run_model</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39; uses an IWFM model object to run a model simulation &#39;&#39;&#39;</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">run_model</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">''' uses an IWFM model object to run a model simulation '''</span>
     <span class="k">while</span> <span class="ow">not</span> <span class="n">model</span><span class="o">.</span><span class="n">is_end_of_simulation</span><span class="p">():</span>
         <span class="c1"># advance the simulation time one time step forward</span>
         <span class="n">model</span><span class="o">.</span><span class="n">advance_time</span><span class="p">()</span>
@@ -396,8 +396,8 @@ by timestep basis. If the user only wants to run the entire simulation from pyth
 <section id="set-paths-to-the-preprocessor-input-file-and-simulation-input-file">
 <h2>Set Paths to the Preprocessor Input File and Simulation Input File<a class="headerlink" href="#set-paths-to-the-preprocessor-input-file-and-simulation-input-file" title="Link to this heading">#</a></h2>
 <div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="c1"># specify paths to preprocessor and simulation main files</span>
-<span class="n">pp_file</span> <span class="o">=</span> <span class="s1">&#39;../Preprocessor/PreProcessor_MAIN.IN&#39;</span>
-<span class="n">sim_file</span> <span class="o">=</span> <span class="s1">&#39;Simulation_MAIN.IN&#39;</span>
+<span class="n">pp_file</span> <span class="o">=</span> <span class="s1">'../Preprocessor/PreProcessor_MAIN.IN'</span>
+<span class="n">sim_file</span> <span class="o">=</span> <span class="s1">'Simulation_MAIN.IN'</span>
 </pre></div>
 </div>
 <div class="admonition important">

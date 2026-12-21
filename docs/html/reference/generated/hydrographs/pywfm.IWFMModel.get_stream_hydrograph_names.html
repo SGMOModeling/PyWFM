@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=310747eb" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -707,34 +707,34 @@ in an IWFM model</p>
 </dl>
 </div>
 <p class="rubric">Example</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pywfm</span> <span class="kn">import</span> <span class="n">IWFMModel</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">pp_file</span> <span class="o">=</span> <span class="s1">&#39;../Preprocessor/PreProcessor_MAIN.IN&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sim_file</span> <span class="o">=</span> <span class="s1">&#39;Simulation_MAIN.IN&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pywfm</span><span class="w"> </span><span class="kn">import</span> <span class="n">IWFMModel</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pp_file</span> <span class="o">=</span> <span class="s1">'../Preprocessor/PreProcessor_MAIN.IN'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sim_file</span> <span class="o">=</span> <span class="s1">'Simulation_MAIN.IN'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">IWFMModel</span><span class="p">(</span><span class="n">pp_file</span><span class="p">,</span> <span class="n">sim_file</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">get_stream_hydrograph_names</span><span class="p">()</span>
-<span class="go">[&#39;StrmHyd_1&#39;,</span>
-<span class="go"> &#39;StrmHyd_2&#39;,</span>
-<span class="go"> &#39;StrmHyd_3&#39;,</span>
-<span class="go"> &#39;StrmHyd_4&#39;,</span>
-<span class="go"> &#39;StrmHyd_5&#39;,</span>
-<span class="go"> &#39;StrmHyd_6&#39;,</span>
-<span class="go"> &#39;StrmHyd_7&#39;,</span>
-<span class="go"> &#39;StrmHyd_8&#39;,</span>
-<span class="go"> &#39;StrmHyd_9&#39;,</span>
-<span class="go"> &#39;StrmHyd_10&#39;,</span>
-<span class="go"> &#39;StrmHyd_11&#39;,</span>
-<span class="go"> &#39;StrmHyd_12&#39;,</span>
-<span class="go"> &#39;StrmHyd_13&#39;,</span>
-<span class="go"> &#39;StrmHyd_14&#39;,</span>
-<span class="go"> &#39;StrmHyd_15&#39;,</span>
-<span class="go"> &#39;StrmHyd_16&#39;,</span>
-<span class="go"> &#39;StrmHyd_17&#39;,</span>
-<span class="go"> &#39;StrmHyd_18&#39;,</span>
-<span class="go"> &#39;StrmHyd_19&#39;,</span>
-<span class="go"> &#39;StrmHyd_20&#39;,</span>
-<span class="go"> &#39;StrmHyd_21&#39;,</span>
-<span class="go"> &#39;StrmHyd_22&#39;,</span>
-<span class="go"> &#39;StrmHyd_23&#39;]</span>
+<span class="go">['StrmHyd_1',</span>
+<span class="go"> 'StrmHyd_2',</span>
+<span class="go"> 'StrmHyd_3',</span>
+<span class="go"> 'StrmHyd_4',</span>
+<span class="go"> 'StrmHyd_5',</span>
+<span class="go"> 'StrmHyd_6',</span>
+<span class="go"> 'StrmHyd_7',</span>
+<span class="go"> 'StrmHyd_8',</span>
+<span class="go"> 'StrmHyd_9',</span>
+<span class="go"> 'StrmHyd_10',</span>
+<span class="go"> 'StrmHyd_11',</span>
+<span class="go"> 'StrmHyd_12',</span>
+<span class="go"> 'StrmHyd_13',</span>
+<span class="go"> 'StrmHyd_14',</span>
+<span class="go"> 'StrmHyd_15',</span>
+<span class="go"> 'StrmHyd_16',</span>
+<span class="go"> 'StrmHyd_17',</span>
+<span class="go"> 'StrmHyd_18',</span>
+<span class="go"> 'StrmHyd_19',</span>
+<span class="go"> 'StrmHyd_20',</span>
+<span class="go"> 'StrmHyd_21',</span>
+<span class="go"> 'StrmHyd_22',</span>
+<span class="go"> 'StrmHyd_23']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">kill</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span><span class="o">.</span><span class="n">close_log_file</span><span class="p">()</span>
 </pre></div>

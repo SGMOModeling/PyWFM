@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=310747eb" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -716,16 +716,16 @@ using get_time_specs()</p>
 </div>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">IWFMModel</span><span class="p">(</span><span class="n">dll</span><span class="p">,</span> <span class="n">preprocessor_file</span><span class="p">,</span> <span class="n">simulation_file</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dates</span><span class="p">,</span> <span class="n">heads</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_gwheadsall_foralayer</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;09/30/1980_24:00&#39;</span><span class="p">,</span> <span class="s1">&#39;09/30/2000_24:00&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dates</span><span class="p">,</span> <span class="n">heads</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_gwheadsall_foralayer</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'09/30/1980_24:00'</span><span class="p">,</span> <span class="s1">'09/30/2000_24:00'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dates</span>
-<span class="go">    [&#39;09/30/1980&#39;,</span>
-<span class="go">     &#39;10/31/1980&#39;,</span>
-<span class="go">     &#39;11/30/1980&#39;,</span>
-<span class="go">     &#39;12/31/1980&#39;,</span>
+<span class="go">    ['09/30/1980',</span>
+<span class="go">     '10/31/1980',</span>
+<span class="go">     '11/30/1980',</span>
+<span class="go">     '12/31/1980',</span>
 <span class="go">     .</span>
 <span class="go">     .</span>
 <span class="go">     .</span>
-<span class="go">     &#39;09/30/2000&#39;]</span>
+<span class="go">     '09/30/2000']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">heads</span>
 <span class="go">    [[458.57, 460.32, 457.86, ..., 686.42],</span>
 <span class="go">     [459.86, 462.38, 459.11, ..., 689.05],</span>
