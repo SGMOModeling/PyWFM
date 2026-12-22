@@ -17,6 +17,7 @@
       ~IWFMModel.advance_state
       ~IWFMModel.advance_time
       ~IWFMModel.close_log_file
+      ~IWFMModel.compute_future_water_demands
       ~IWFMModel.delete_inquiry_data_file
       ~IWFMModel.fe_interpolate
       ~IWFMModel.get_actual_stream_diversions_at_some_locations
@@ -33,6 +34,14 @@
       ~IWFMModel.get_aquifer_vertical_k
       ~IWFMModel.get_aquitard_vertical_k
       ~IWFMModel.get_boundary_nodes
+      ~IWFMModel.get_budget_annual_cumulative_gw_storage_change
+      ~IWFMModel.get_budget_annual_flows
+      ~IWFMModel.get_budget_column_titles
+      ~IWFMModel.get_budget_cumulative_gw_storage_change
+      ~IWFMModel.get_budget_list
+      ~IWFMModel.get_budget_monthly_average_flows
+      ~IWFMModel.get_budget_n_columns
+      ~IWFMModel.get_budget_time_series
       ~IWFMModel.get_budget_type_ids
       ~IWFMModel.get_bypass_export_nodes
       ~IWFMModel.get_bypass_exports_destinations
@@ -41,7 +50,6 @@
       ~IWFMModel.get_bypass_outflows
       ~IWFMModel.get_bypass_recoverable_loss_factor
       ~IWFMModel.get_current_date_and_time
-      ~IWFMModel.get_current_model_id
       ~IWFMModel.get_data_unit_type_id_area
       ~IWFMModel.get_data_unit_type_id_length
       ~IWFMModel.get_data_unit_type_ids
@@ -49,6 +57,7 @@
       ~IWFMModel.get_depth_to_water
       ~IWFMModel.get_diversion_ids
       ~IWFMModel.get_diversion_purpose
+      ~IWFMModel.get_diversion_recharge_zone
       ~IWFMModel.get_downstream_node_in_stream_reaches
       ~IWFMModel.get_element_areas
       ~IWFMModel.get_element_config
@@ -66,6 +75,7 @@
       ~IWFMModel.get_flow_destination_type_id_outside
       ~IWFMModel.get_flow_destination_type_id_streamnode
       ~IWFMModel.get_flow_destination_type_id_subregion
+      ~IWFMModel.get_future_water_demand_for_diversion
       ~IWFMModel.get_ground_surface_elevation
       ~IWFMModel.get_groundwater_hydrograph
       ~IWFMModel.get_groundwater_hydrograph_at_node_and_layer
@@ -73,13 +83,17 @@
       ~IWFMModel.get_groundwater_hydrograph_ids
       ~IWFMModel.get_groundwater_hydrograph_info
       ~IWFMModel.get_groundwater_hydrograph_names
+      ~IWFMModel.get_gw_heads_initial_conditions
       ~IWFMModel.get_gwheads_all
       ~IWFMModel.get_gwheads_foralayer
       ~IWFMModel.get_hydrograph_type_list
+      ~IWFMModel.get_kernel_version
       ~IWFMModel.get_lake_ids
+      ~IWFMModel.get_land_use_areas_for_time_period
       ~IWFMModel.get_land_use_type_id_gen_ag
       ~IWFMModel.get_land_use_type_id_native_riparian
       ~IWFMModel.get_land_use_type_id_nonponded_ag
+      ~IWFMModel.get_land_use_type_id_ponded_ag
       ~IWFMModel.get_land_use_type_id_refuge
       ~IWFMModel.get_land_use_type_id_rice
       ~IWFMModel.get_land_use_type_id_urban
@@ -87,6 +101,7 @@
       ~IWFMModel.get_land_use_type_id_urban_outdoor
       ~IWFMModel.get_land_use_type_ids
       ~IWFMModel.get_land_use_type_ids_1
+      ~IWFMModel.get_land_use_type_ids_2
       ~IWFMModel.get_last_message
       ~IWFMModel.get_location_type_id_bypass
       ~IWFMModel.get_location_type_id_diversion
@@ -101,12 +116,14 @@
       ~IWFMModel.get_location_type_id_streamreach
       ~IWFMModel.get_location_type_id_subregion
       ~IWFMModel.get_location_type_id_subsidenceobs
+      ~IWFMModel.get_location_type_id_tiledrain
       ~IWFMModel.get_location_type_id_tiledrainobs
       ~IWFMModel.get_location_type_id_zone
       ~IWFMModel.get_location_type_ids
       ~IWFMModel.get_location_type_ids_1
       ~IWFMModel.get_model_stratigraphy
       ~IWFMModel.get_n_ag_crops
+      ~IWFMModel.get_n_budgets
       ~IWFMModel.get_n_bypasses
       ~IWFMModel.get_n_diversions
       ~IWFMModel.get_n_element_pumps
@@ -119,6 +136,9 @@
       ~IWFMModel.get_n_layers
       ~IWFMModel.get_n_nodes
       ~IWFMModel.get_n_nodes_in_stream_reach
+      ~IWFMModel.get_n_parametric_elements
+      ~IWFMModel.get_n_parametric_grids
+      ~IWFMModel.get_n_parametric_nodes
       ~IWFMModel.get_n_rating_table_points
       ~IWFMModel.get_n_reaches_upstream_of_reach
       ~IWFMModel.get_n_small_watersheds
@@ -132,21 +152,32 @@
       ~IWFMModel.get_n_tile_drain_hydrographs
       ~IWFMModel.get_n_tile_drains
       ~IWFMModel.get_n_time_steps
+      ~IWFMModel.get_n_well_elements
       ~IWFMModel.get_n_wells
+      ~IWFMModel.get_n_zbudgets
       ~IWFMModel.get_net_bypass_inflows
       ~IWFMModel.get_node_coordinates
       ~IWFMModel.get_node_ids
       ~IWFMModel.get_node_info
       ~IWFMModel.get_output_interval
+      ~IWFMModel.get_parametric_aquifer_parameters
+      ~IWFMModel.get_parametric_element_vertices
+      ~IWFMModel.get_parametric_node_coordinates
+      ~IWFMModel.get_pumping_actual
+      ~IWFMModel.get_pumping_distribution_heads
+      ~IWFMModel.get_pumping_required
       ~IWFMModel.get_reach_outflow_destination
       ~IWFMModel.get_reach_outflow_destination_types
       ~IWFMModel.get_reaches_upstream_of_reach
       ~IWFMModel.get_small_watershed_ids
       ~IWFMModel.get_stratigraphy_atXYcoordinate
       ~IWFMModel.get_stream_bottom_elevations
+      ~IWFMModel.get_stream_bypass_inflows
+      ~IWFMModel.get_stream_diversion_data_values
       ~IWFMModel.get_stream_diversion_elements
       ~IWFMModel.get_stream_diversion_locations
       ~IWFMModel.get_stream_diversion_n_elements
+      ~IWFMModel.get_stream_evaporation
       ~IWFMModel.get_stream_flow_at_location
       ~IWFMModel.get_stream_flows
       ~IWFMModel.get_stream_gain_from_groundwater
@@ -158,6 +189,9 @@
       ~IWFMModel.get_stream_inflow_ids
       ~IWFMModel.get_stream_inflow_nodes
       ~IWFMModel.get_stream_inflows_at_some_locations
+      ~IWFMModel.get_stream_net_bypass_inflows
+      ~IWFMModel.get_stream_net_inflows_excluding_diversions
+      ~IWFMModel.get_stream_net_inflows_excluding_diversions_and_groundwater
       ~IWFMModel.get_stream_network
       ~IWFMModel.get_stream_node_ids
       ~IWFMModel.get_stream_nodes_upstream_of_stream_node
@@ -169,11 +203,13 @@
       ~IWFMModel.get_stream_reach_names
       ~IWFMModel.get_stream_reach_stream_nodes
       ~IWFMModel.get_stream_reaches_for_stream_nodes
+      ~IWFMModel.get_stream_required_diversions
       ~IWFMModel.get_stream_return_flows
       ~IWFMModel.get_stream_riparian_evapotranspiration
       ~IWFMModel.get_stream_stages
       ~IWFMModel.get_stream_tile_drain_flows
       ~IWFMModel.get_stream_tributary_inflows
+      ~IWFMModel.get_stream_water_supply_available
       ~IWFMModel.get_subregion_ag_pumping_average_depth_to_water
       ~IWFMModel.get_subregion_ids
       ~IWFMModel.get_subregion_name
@@ -202,14 +238,24 @@
       ~IWFMModel.get_urban_well_supply_shortage_at_origin
       ~IWFMModel.get_version
       ~IWFMModel.get_well_coordinates
+      ~IWFMModel.get_well_elements
       ~IWFMModel.get_well_ids
       ~IWFMModel.get_well_perfs
       ~IWFMModel.get_well_pumping_purpose
+      ~IWFMModel.get_zbudget_annual_cumulative_gw_storage_change
+      ~IWFMModel.get_zbudget_annual_flows
+      ~IWFMModel.get_zbudget_column_titles
+      ~IWFMModel.get_zbudget_cumulative_gw_storage_change
+      ~IWFMModel.get_zbudget_list
+      ~IWFMModel.get_zbudget_monthly_average_flows
+      ~IWFMModel.get_zbudget_n_columns
+      ~IWFMModel.get_zbudget_time_series
       ~IWFMModel.get_zbudget_type_ids
       ~IWFMModel.get_zone_ag_pumping_average_depth_to_water
       ~IWFMModel.get_zone_extent_id_horizontal
       ~IWFMModel.get_zone_extent_id_vertical
       ~IWFMModel.get_zone_extent_ids
+      ~IWFMModel.has_pumping_distribution_heads
       ~IWFMModel.increment_time
       ~IWFMModel.is_date_greater
       ~IWFMModel.is_end_of_simulation
@@ -231,7 +277,7 @@
       ~IWFMModel.simulate_all
       ~IWFMModel.simulate_for_an_interval
       ~IWFMModel.simulate_for_one_timestep
-      ~IWFMModel.switch_active_model
+      ~IWFMModel.simulate_transport_for_one_time_step
       ~IWFMModel.turn_supply_adjustment_on_off
    
    

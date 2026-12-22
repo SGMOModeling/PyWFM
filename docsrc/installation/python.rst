@@ -1,92 +1,70 @@
-#########################
-Installation using Python
-#########################
+######################
+Installation using pip
+######################
 
-1. Make sure python 3 [#pythonversion]_ is installed on your computer and pip runs from the command line
-========================================================================================================
+1. Check your Python version
+============================
 
-   To check your python version, open command prompt and type:
+   pywfm 1.0 needs 64-bit Python 3.10 or later. To check your version, open a
+   command prompt and type:
 
    .. code-block:: bash
-   
+
       python --version
 
-   .. image:: ../_static/checkpythonversion.png
-      :alt: command prompt window showing command to check python version
-
    .. note::
-      if this command does not work, you will need to either install python or add python to the Path Environment Variable
+      If this command does not work, install Python from
+      https://www.python.org/ or add it to the Path environment variable.
 
-      To install python:
-      
-      go to: https://www.python.org/
-
-      or
-
-      go to https://www.anaconda.com/products/individual
-
-
-2. Download the pywfm python code
-===================================
+2. Create a virtual environment (recommended)
+=============================================
 
    .. code-block:: bash
-      
-	  pip install git+https://github.com/SGMOModeling/PyWFM.git
 
-   .. tip::
-      if pywfm is already installed and you want to install the latest version
-      it is recommended to uninstall first as pip may not see a difference between 
-      the version installed and the updates.
+      python -m venv pywfm-env
 
-      .. code-block:: bash
+   Activate it on Windows with:
 
-         pip uninstall pywfm
-   
-   or
+   .. code-block:: bash
 
-   go to https://github.com/SGMOModeling/PyWFM and download the code as a ZIP archive.
+      pywfm-env\Scripts\activate
 
-   .. image:: ../_static/CodeDownload.png
-      :alt: github link to download pywfm module
+   or on Linux with:
 
-   .. note::
-      By downloading the ZIP archive of the pywfm package, the module can be upzipped and placed 
-      in a location of the users choice. a .pth file containing the path to the pywfm package can 
-      be saved in the site-packages folder of the python installation.
+   .. code-block:: bash
 
-      For example, with an ArcGIS Pro python environment the site packages folder for a cloned
-      environment may be located here:
+      source pywfm-env/bin/activate
 
-      C:\\Users\\<UserName>\\AppData\\Local\\ESRI\\conda\\envs\\<VirtualEnvironmentName>\\Lib\\site-packages
+3. Install pywfm
+================
 
+   .. code-block:: bash
 
-3. Download the latest version of IWFM
-======================================
+      pip install --pre iwfm-pywfm
 
-   Go to https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model
+   ``--pre`` is needed while pywfm 1.0 is a release candidate; without it, pip
+   installs pywfm 0.2.x.
 
-   Click on the download button next to the latest version of IWFM
+   The wheels for 64-bit Windows and Linux (x86-64) include the handle-based
+   2026.0.1848 IWFM library, and pip installs the Intel Fortran and OpenMP
+   runtimes it needs (``intel-fortran-rt``, ``intel-openmp``) with them. On
+   other platforms pip installs pywfm without a library; see
+   :doc:`../libraries` to provide one.
 
-   .. image:: ../_static/DownloadIWFM.png
-      :alt: Download IWFM from the CNRA Open Data Platform
+4. Check the installation
+=========================
 
-   .. important::
-      Downloading IWFM includes the IWFM dll that the pywfm python module is dependent on to work
+   .. code-block:: bash
 
-4. Copy IWFM2015_C_x64.dll to the Library/bin folder in your python installation or virtual environment
-=======================================================================================================
+      pywfm get-api-version
 
-   .. important::
-      if this is not done, pywfm will not work as-is. The path to the dll could be updated in the pywfm __init__.py file
+   This prints the IWFM version, the path of the library pywfm found, and its
+   API generation.
 
+Using a different IWFM library
+==============================
 
-4. Once installed, you should be able to open a python console or jupyter notebook and run the following:
-=========================================================================================================
-
-   .. code-block:: py
-      
-	  import pywfm
-
-.. rubric Footnotes
-
-.. [#pythonversion] The pywfm module has been tested using python 3.7.9, 3.7.11, 3.10.2
+   The library included in the wheel comes before the environment's library
+   folder in pywfm's search order. To use another library, such as a stock DWR
+   release, set the ``PYWFM_DLL`` environment variable or call
+   ``pywfm.load_dll()``; see :doc:`../libraries`.

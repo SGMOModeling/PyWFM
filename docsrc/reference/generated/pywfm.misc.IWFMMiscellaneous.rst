@@ -28,9 +28,11 @@
       ~IWFMMiscellaneous.get_flow_destination_type_id_outside
       ~IWFMMiscellaneous.get_flow_destination_type_id_streamnode
       ~IWFMMiscellaneous.get_flow_destination_type_id_subregion
+      ~IWFMMiscellaneous.get_kernel_version
       ~IWFMMiscellaneous.get_land_use_type_id_gen_ag
       ~IWFMMiscellaneous.get_land_use_type_id_native_riparian
       ~IWFMMiscellaneous.get_land_use_type_id_nonponded_ag
+      ~IWFMMiscellaneous.get_land_use_type_id_ponded_ag
       ~IWFMMiscellaneous.get_land_use_type_id_refuge
       ~IWFMMiscellaneous.get_land_use_type_id_rice
       ~IWFMMiscellaneous.get_land_use_type_id_urban
@@ -38,6 +40,7 @@
       ~IWFMMiscellaneous.get_land_use_type_id_urban_outdoor
       ~IWFMMiscellaneous.get_land_use_type_ids
       ~IWFMMiscellaneous.get_land_use_type_ids_1
+      ~IWFMMiscellaneous.get_land_use_type_ids_2
       ~IWFMMiscellaneous.get_last_message
       ~IWFMMiscellaneous.get_location_type_id_bypass
       ~IWFMMiscellaneous.get_location_type_id_diversion
@@ -52,6 +55,7 @@
       ~IWFMMiscellaneous.get_location_type_id_streamreach
       ~IWFMMiscellaneous.get_location_type_id_subregion
       ~IWFMMiscellaneous.get_location_type_id_subsidenceobs
+      ~IWFMMiscellaneous.get_location_type_id_tiledrain
       ~IWFMMiscellaneous.get_location_type_id_tiledrainobs
       ~IWFMMiscellaneous.get_location_type_id_zone
       ~IWFMMiscellaneous.get_location_type_ids

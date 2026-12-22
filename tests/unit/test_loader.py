@@ -1,5 +1,6 @@
 """The Linux loader reads DT_NEEDED to preload the Intel runtimes that a pip
-install puts in <prefix>/lib (see pywfm._dll._open)."""
+install puts in <prefix>/lib (see pywfm._dll._open), and the environment's
+library is found from sys.prefix (see pywfm._dll._candidates)."""
 import platform
 import shutil
 
@@ -46,3 +47,27 @@ def test_runtime_next_to_library_comes_first(tmp_path, monkeypatch):
     monkeypatch.setattr(_dll, "_elf_needed", lambda p: deps.get(getattr(p, "name", p), []))
     found = _dll._runtime_needed(lib_dir / "libiwfm_c.so", [lib_dir, env_dir], [], set())
     assert found == [lib_dir / "libiomp5.so", env_dir / "libifcoremt.so.5"]
+
+
+# Python builds put site-packages at different depths below the environment
+# prefix (Lib/site-packages, or Lib/python/site-packages in conda-forge's 3.15),
+# so the environment's library must be found from sys.prefix, not from the
+# package's own location. pywfm 0.2.6 used a path relative to __file__ and
+# could not find the DLL under Python 3.15.
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "site_packages",
+    [("Lib", "site-packages"), ("Lib", "python", "site-packages"), ("lib", "python3.15", "site-packages")],
+)
+def test_environment_library_found_from_sys_prefix(tmp_path, monkeypatch, site_packages):
+    prefix = tmp_path / "env"
+    package = prefix.joinpath(*site_packages, "pywfm")
+    package.mkdir(parents=True)
+    env_dir = prefix / "Library" / "bin" if platform.system() == "Windows" else prefix / "lib"
+    env_dir.mkdir(parents=True, exist_ok=True)
+    library = env_dir / _dll.LIBRARY_NAMES[0]
+    library.write_bytes(b"")
+    monkeypatch.delenv("PYWFM_DLL", raising=False)
+    monkeypatch.setattr(_dll.sys, "prefix", str(prefix))
+    monkeypatch.setattr(_dll, "__file__", str(package / "_dll.py"))
+    assert _dll.find_library() == library

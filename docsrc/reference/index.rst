@@ -50,6 +50,27 @@ types and utility functions for working with dates and string arrays.
 
    misc.IWFMMiscellaneous
 
+The library loading functions choose, load and identify the IWFM library
+(see :doc:`../libraries`)
+
+.. autosummary::
+   :toctree: generated/
+
+   load_dll
+   find_library
+   dll_path
+   abi
+   core_version
+
+The supply module records the supplies of a supply adjustment run and writes
+input files that specify them as fixed data (handle-based library only)
+
+.. autosummary::
+   :toctree: generated/
+
+   supply.record_adjusted_supplies
+   supply.freeze_supply_adjustment
+
 ***************
 Class Reference
 ***************
