@@ -17,16 +17,16 @@ Installation using Anaconda
 
    .. code:: bash
       
-      conda create -n <env_name> python=3.13
+      conda create -n <env_name>
    
    .. note::
       pywfm has been tested using python 3.7.9, 3.7.11, 3.10.2, 3.11.7, 3.12.2, 3.13.11
 
-   .. warning::
-      Pin a Python version of 3.13 or earlier. Without a pin, conda installs the
-      newest Python (3.15 or later), which puts installed packages one folder
-      deeper. pywfm 0.2.6 then can't find the IWFM DLL, and ``import pywfm``
-      fails with ``FileNotFoundError: No IWFM API DLL was found.``
+   .. note::
+      pywfm 0.2.6 and earlier can't find the IWFM DLL on Python 3.15 or later,
+      and ``import pywfm`` fails with
+      ``FileNotFoundError: No IWFM API DLL was found.`` Upgrade to pywfm 0.2.7,
+      or pin ``python=3.13`` when you create the environment.
 
 3. Activate the conda environment you created
 =============================================
@@ -65,15 +65,15 @@ Installation using Anaconda
    +----------------------+------------------+
    | IWFM API Version     | pywfm Version    |
    +======================+==================+
-   | 2015.0.1273          | 0.2.6            |
+   | 2015.0.1273          | 0.2.7            |
    +----------------------+------------------+
-   | 2015.0.1403          | 0.2.6            |
+   | 2015.0.1403          | 0.2.7            |
    +----------------------+------------------+
-   | 2015.1.1443          | 0.2.6            |
+   | 2015.1.1443          | 0.2.7            |
    +----------------------+------------------+
-   | 2024.2.1594          | 0.2.6            |
+   | 2024.2.1594          | 0.2.7            |
    +----------------------+------------------+
-   | 2025.0.1747          | 0.2.6            |
+   | 2025.0.1747          | 0.2.7            |
    +----------------------+------------------+
    
    
