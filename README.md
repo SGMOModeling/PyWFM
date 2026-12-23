@@ -17,19 +17,28 @@ Full documentation: <https://sgmomodeling.github.io/PyWFM/html/index.html>
 pywfm needs Python 3.10 or later and the IWFM shared library
 (`IWFM_C_x64.dll` on Windows, `libiwfm_c.so` on Linux).
 
-**conda** (recommended). The library comes as a separate package,
-`libiwfm`, which pywfm depends on:
+The 1.0 release candidates are on PyPI and on the `cadwr-sgmo` conda
+channel. A conda-forge package is under review and not available yet.
+
+**conda** (Windows). The release candidates are under the `rc` label of the
+`cadwr-sgmo` channel. The IWFM library comes as a separate package,
+`iwfmdll`, from the same channel:
 
 ```bash
-conda install -c conda-forge iwfm-pywfm
+conda create -n pywfm -c cadwr-sgmo/label/rc -c cadwr-sgmo -c conda-forge iwfm-pywfm=1.0.0rc2
 ```
 
-**pip**. The Windows and Linux wheels bundle the IWFM library and install
-the Intel Fortran and OpenMP runtimes it needs (`intel-fortran-rt`,
-`intel-openmp`) from PyPI:
+This installs `iwfmdll` 2026.0.1848, the handle-based fork library. For a
+stock DWR library, add its version, for example `iwfmdll=2025.0.1747` or
+`iwfmdll=2024.2.1594`.
+
+**pip** (Windows and Linux). The wheels bundle the 2026.0.1848 fork library
+and install the Intel Fortran and OpenMP runtimes it needs
+(`intel-fortran-rt`, `intel-openmp`) from PyPI. `--pre` is needed while 1.0
+is a release candidate; without it pip installs 0.2.5:
 
 ```bash
-pip install iwfm-pywfm
+pip install --pre iwfm-pywfm
 ```
 
 **Another IWFM library.** To use a specific build, such as a stock DWR
@@ -167,5 +176,5 @@ loaded library; see `tests/conftest.py`.
 ## License
 
 pywfm is MIT-licensed. The IWFM library is GPL-2.0-or-later and is
-distributed separately: as the conda `libiwfm` package, or bundled
-unmodified in the wheels together with its license.
+distributed separately: as the conda `iwfmdll` package on the `cadwr-sgmo`
+channel, or bundled unmodified in the wheels together with its license.

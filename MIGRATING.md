@@ -89,8 +89,8 @@ others unusable. Kill them together at the end, or use the fork library.
 ## From 0.3.x (the handle-based fork)
 
 The public API is the same. What's new is that the same pywfm also runs
-on stock DWR libraries (see above), and installs from conda-forge or PyPI
-instead of needing a separately downloaded DLL.
+on stock DWR libraries (see above), and installs with conda (from the
+`cadwr-sgmo` channel) or pip instead of needing a separately downloaded DLL.
 
 **DSS files.** The fork reads only DSS-7 files and stock libraries read
 only DSS-6. A model's DSS inputs must match the library you load; convert

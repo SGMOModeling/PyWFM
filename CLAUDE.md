@@ -43,7 +43,7 @@ rattler-build build -r recipe          # conda package (noarch; depends on libiw
 
 ### Library loading (`_dll.py`)
 
-The library is loaded on first use, not at import. Search order: `pywfm.load_dll(path)`, then the `PYWFM_DLL` environment variable, then the copy bundled in a platform wheel (`pywfm/_lib`), then the environment (`<prefix>/Library/bin` on Windows, `<prefix>/lib` on Linux, where the `libiwfm` conda package installs it). One library per process. `pywfm.IWFM_API` and `pywfm.LIB` still work (module `__getattr__`) but load the library when accessed.
+The library is loaded on first use, not at import. Search order: `pywfm.load_dll(path)`, then the `PYWFM_DLL` environment variable, then the copy bundled in a platform wheel (`pywfm/_lib`), then the environment (`<prefix>/Library/bin` on Windows, `<prefix>/lib` on Linux, where the `iwfmdll` package from the `cadwr-sgmo` channel, or `libiwfm` once on conda-forge, installs it). One library per process. `pywfm.IWFM_API` and `pywfm.LIB` still work (module `__getattr__`) but load the library when accessed.
 
 ### Two API generations
 
