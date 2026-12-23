@@ -64,15 +64,15 @@ Choosing the IWFM library
    +==================+=================================+================+==================+
    | 2026.0.1848      | handle-based fork               | handle         | 1.0              |
    +------------------+---------------------------------+----------------+------------------+
-   | 2025.0.1747      | stock DWR                       | switch         | 0.2.6, 1.0       |
+   | 2025.0.1747      | stock DWR                       | switch         | 0.2.7, 1.0       |
    +------------------+---------------------------------+----------------+------------------+
-   | 2024.2.1594      | stock DWR                       | switch         | 0.2.6, 1.0       |
+   | 2024.2.1594      | stock DWR                       | switch         | 0.2.7, 1.0       |
    +------------------+---------------------------------+----------------+------------------+
-   | 2015.1.1443      | stock DWR                       |                | 0.2.6            |
+   | 2015.1.1443      | stock DWR                       |                | 0.2.7            |
    +------------------+---------------------------------+----------------+------------------+
-   | 2015.0.1403      | stock DWR                       |                | 0.2.6            |
+   | 2015.0.1403      | stock DWR                       |                | 0.2.7            |
    +------------------+---------------------------------+----------------+------------------+
-   | 2015.0.1273      | stock DWR                       |                | 0.2.6            |
+   | 2015.0.1273      | stock DWR                       |                | 0.2.7            |
    +------------------+---------------------------------+----------------+------------------+
 
    .. important::
@@ -84,14 +84,15 @@ Installing pywfm 0.2.x
 ======================
 
    pywfm 1.0 does not support the 2015-series libraries. To use one of them,
-   install pywfm 0.2.6 with the library version you need:
+   install pywfm 0.2.7 with the library version you need:
 
    .. code:: bash
 
-      conda create -n pywfm02 -c cadwr-sgmo -c conda-forge python=3.13 iwfm-pywfm=0.2.6 iwfmdll=2015.0.1273
+      conda create -n pywfm02 -c cadwr-sgmo -c conda-forge iwfm-pywfm=0.2.7 iwfmdll=2015.0.1273
 
-   .. warning::
-      Keep the ``python=3.13`` pin. pywfm 0.2.6 looks for the IWFM DLL in a
-      folder relative to its own location, and conda-forge's Python 3.15 and
+   .. note::
+      Use pywfm 0.2.7 or later. pywfm 0.2.6 and earlier look for the IWFM DLL in
+      a folder relative to their own location, and conda-forge's Python 3.15 and
       later install packages one folder deeper, so ``import pywfm`` fails with
-      ``FileNotFoundError: No IWFM API DLL was found.``
+      ``FileNotFoundError: No IWFM API DLL was found.`` If you must use 0.2.6,
+      add ``python=3.13`` to the command.
