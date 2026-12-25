@@ -65,10 +65,12 @@ vertex: 3 for a triangle, 4 for a quadrilateral. For a point outside the
 model grid it returns `(0, [], [])`. With a pre-2026.0.1848 library,
 pywfm calls that library's older form of the procedure automatically.
 
-**`pywfm setup-pywfm`** downloads 2026.0.1848 by default and installs it
-into the active environment's library folder (`Library\bin` on Windows,
-`lib` on Linux), where pywfm finds it. `pywfm get-api-version` also prints
-the library path and API generation.
+**`pywfm setup-pywfm` is removed.** It installed the library for pip
+installs whose wheel had none. Every install now includes one: the pip
+wheels bundle the library, and a conda install gets the `iwfmdll` package
+(choose its version with conda). To use another library, set `PYWFM_DLL`
+or call `pywfm.load_dll()`. `pywfm get-api-version` also prints the
+library path and API generation.
 
 ## From 0.2.x (stock DWR libraries)
 

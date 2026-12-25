@@ -131,17 +131,12 @@ Or call ``load_dll`` before creating a model:
    import pywfm
    pywfm.load_dll(r"C:\path\to\IWFM_C_x64.dll")
 
-``pywfm setup-pywfm`` copies a library into the active environment's library
-folder: a stock release downloaded from the CNRA Open Data Platform
-(``--version 1594``, ``1747`` or ``1848``, the default), or a local file
-(``--path``).
+In a conda environment you can also switch to another stock release by
+installing its ``iwfmdll`` package (see :doc:`installation/anaconda`).
 
 .. note::
-   With a pip install, the library included in the wheel comes before the
-   environment's library folder, so a library copied with ``setup-pywfm`` is
-   not used. In a conda environment, ``setup-pywfm`` replaces the file that
-   the ``iwfmdll`` package installed. In both cases ``PYWFM_DLL`` or
-   ``load_dll`` is the clearer choice.
+   pywfm 1.0 removed ``pywfm setup-pywfm``. It installed the library for pip
+   installs of 0.2.5 and earlier, whose wheel had none.
 
 Several models at once
 ======================

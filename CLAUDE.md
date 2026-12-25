@@ -26,10 +26,10 @@ Run the suite once per library (stock 2025.0.1747, stock 2026.0.1848, the handle
 CLI:
 
 ```
-pywfm setup-pywfm --version 1848       # download the stock IWFM API from CNRA into the env's library dir
-pywfm setup-pywfm --path C:\path\to\IWFM_C_x64.dll  # use a local library instead
 pywfm get-api-version                  # version, path, and API generation of the loaded library
 ```
+
+`pywfm setup-pywfm` was removed in 1.0 (wheels bundle the library, conda gets `iwfmdll`); the command is a hidden stub that prints the alternatives.
 
 Build:
 

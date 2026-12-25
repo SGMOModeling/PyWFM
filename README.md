@@ -47,7 +47,6 @@ creating a model:
 
 ```bash
 export PYWFM_DLL=/path/to/libiwfm_c.so   # the file, or a folder containing it
-pywfm setup-pywfm --version 1848          # or download a stock DLL into the environment
 ```
 
 ```python

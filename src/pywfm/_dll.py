@@ -8,8 +8,8 @@ The library is found on first use (not at import), in this order:
    contains the library)
 3. the library bundled inside the pywfm wheel (``pywfm/_lib``)
 4. the active environment's library directory (conda: ``<prefix>/Library/bin``
-   on Windows, ``<prefix>/lib`` on Linux), where the ``libiwfm`` conda package
-   and ``pywfm setup-pywfm`` install it
+   on Windows, ``<prefix>/lib`` on Linux), where the ``iwfmdll`` conda package
+   (``libiwfm`` on conda-forge) installs it
 
 Two generations of the IWFM C API are supported (see ``abi()``):
 
@@ -98,8 +98,9 @@ def find_library():
     raise FileNotFoundError(
         "No IWFM library was found. Searched:\n"
         + "\n".join(searched)
-        + "\nInstall it (conda: libiwfm; pip wheels bundle it), set PYWFM_DLL "
-        "to its path, or call pywfm.load_dll(path) before creating a model."
+        + "\nInstall it (conda: the iwfmdll package from the cadwr-sgmo "
+        "channel; pip wheels bundle it), set PYWFM_DLL to its path, or call "
+        "pywfm.load_dll(path) before creating a model."
     )
 
 

@@ -1,9 +1,8 @@
 """Smoke tests for the pywfm CLI.
 
 These run the CLI commands with --help to confirm they're reachable and
-their option metadata parses cleanly. Doesn't exercise actual download
-or DLL-version-fetch behavior — those would need network access and a
-loaded DLL respectively.
+their option metadata parses cleanly. Doesn't exercise DLL-version-fetch
+behavior, which needs a loaded DLL.
 """
 import pytest
 from click.testing import CliRunner
@@ -18,31 +17,23 @@ def runner():
 
 @pytest.mark.unit
 def test_cli_help(runner):
-    """`pywfm --help` lists the registered subcommands."""
+    """`pywfm --help` lists get-api-version and not the removed setup-pywfm."""
     result = runner.invoke(cli, ["--help"])
     assert result.exit_code == 0
-    assert "setup-pywfm" in result.output
     assert "get-api-version" in result.output
+    assert "setup-pywfm" not in result.output
 
 
 @pytest.mark.unit
-def test_setup_pywfm_help(runner):
-    """`pywfm setup-pywfm --help` shows --path and --version options."""
-    result = runner.invoke(cli, ["setup-pywfm", "--help"])
-    assert result.exit_code == 0
-    assert "--path" in result.output
-    assert "--version" in result.output
-
-
-@pytest.mark.unit
-def test_setup_pywfm_rejects_missing_path(runner, tmp_path):
-    """Pointing --path at a directory without the DLL raises FileNotFoundError."""
-    empty = tmp_path / "no_dll_here"
-    empty.mkdir()
-    result = runner.invoke(cli, ["setup-pywfm", "--path", str(empty)])
-    # Click captures the exception in result.exception when not handled.
-    assert result.exit_code != 0
-    assert isinstance(result.exception, FileNotFoundError)
+@pytest.mark.parametrize("args", [[], ["--version", "1848"], ["--path", "C:/x/IWFM_C_x64.dll"]])
+def test_setup_pywfm_removed(runner, args):
+    """setup-pywfm (removed in 1.0) fails with a message naming the alternatives,
+    whatever options old instructions pass it."""
+    result = runner.invoke(cli, ["setup-pywfm", *args])
+    assert result.exit_code == 1
+    assert "removed in pywfm 1.0" in result.output
+    assert "PYWFM_DLL" in result.output
+    assert "iwfmdll" in result.output
 
 
 @pytest.mark.unit
