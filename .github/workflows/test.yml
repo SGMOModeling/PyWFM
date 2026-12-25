@@ -40,6 +40,15 @@ jobs:
           - 2024.2.1594
           - 2025.0.1747
         python-version: ["3.8"]
+        # The newest Python too, for two libraries (one 2015-series, one
+        # current). New Python releases can change the environment layout:
+        # conda-forge's 3.15 moved site-packages to Lib/python/site-packages,
+        # which broke the DLL lookup in 0.2.6. The 3.8 jobs can't catch that.
+        include:
+          - iwfm_api_version: 2015.0.1273
+            python-version: "3.15"
+          - iwfm_api_version: 2025.0.1747
+            python-version: "3.15"
 
     defaults:
       run:
@@ -69,12 +78,11 @@ jobs:
         run: conda install -y iwfmdll==${{ matrix.iwfm_api_version }}
 
       - name: Install pywfm + test deps
-        # Non-editable install: pywfm/__init__.py resolves the IWFM DLL
-        # via a relative path from its own location (../../../../Library/bin),
-        # which lands in <env>/Library/bin only when the package is in
-        # site-packages. An editable install leaves __init__.py under the
-        # source tree where that relative path resolves outside the env
-        # and the DLL lookup fails.
+        # Non-editable install, so the tests import pywfm from site-packages
+        # the way users get it. pywfm/__init__.py finds the IWFM DLL in
+        # <sys.prefix>/Library/bin, falling back to a path relative to its
+        # own location (../../../../Library/bin), which only lands in the
+        # env when the package is in Lib/site-packages.
         run: pip install ".[test]"
 
       # Cache the simulated Results/ across runs. simulate_all runs once per
