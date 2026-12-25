@@ -30,8 +30,8 @@ jobs:
 
   stock:
     # The stock DWR libraries are Windows-only and self-contained (static
-    # Intel runtime); setup-pywfm downloads them from the CNRA Open Data
-    # Platform into the environment, where pywfm finds them.
+    # Intel runtime). Download one from the CNRA Open Data Platform and point
+    # PYWFM_DLL at it.
     name: stock ${{ matrix.iwfm }} (windows, py${{ matrix.python }})
     runs-on: windows-latest
     strategy:
@@ -45,10 +45,18 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[test]"
-      - name: Install the IWFM ${{ matrix.iwfm }} library
+      - name: Download the IWFM ${{ matrix.iwfm }} library
+        shell: python
         run: |
-          pywfm setup-pywfm --version ${{ matrix.iwfm }}
-          pywfm get-api-version
+          import os, pathlib
+          from pywfm.utilities import download_zip, extract_all_zips, get_iwfm_url
+          dest = pathlib.Path(os.environ["RUNNER_TEMP"]) / "iwfm"
+          download_zip(get_iwfm_url(${{ matrix.iwfm }}), str(dest))
+          extract_all_zips(str(dest))
+          dll = sorted(dest.rglob("IWFM_C_x64.dll"))[0]
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"PYWFM_DLL={dll}\n")
+      - run: pywfm get-api-version
       - name: Unit, integration and regression tests
         run: pytest tests/unit tests/integration tests/regression
       # Simulation-mode tests can't share a process with inquiry-mode tests
