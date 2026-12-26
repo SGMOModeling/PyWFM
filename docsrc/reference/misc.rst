@@ -13,6 +13,7 @@ API Version
    :toctree: generated/version/
 
    get_version
+   get_kernel_version
 
 Time-Related
 ============
@@ -52,6 +53,7 @@ IWFM-Internal
    get_land_use_type_id_gen_ag
    get_land_use_type_id_native_riparian
    get_land_use_type_id_nonponded_ag
+   get_land_use_type_id_ponded_ag
    get_land_use_type_id_refuge
    get_land_use_type_id_rice
    get_land_use_type_id_urban
@@ -59,6 +61,7 @@ IWFM-Internal
    get_land_use_type_id_urban_outdoor
    get_land_use_type_ids
    get_land_use_type_ids_1
+   get_land_use_type_ids_2
    get_location_type_id_bypass
    get_location_type_id_diversion
    get_location_type_id_element
@@ -72,6 +75,7 @@ IWFM-Internal
    get_location_type_id_streamreach
    get_location_type_id_subregion
    get_location_type_id_subsidenceobs
+   get_location_type_id_tiledrain
    get_location_type_id_tiledrainobs
    get_location_type_id_zone
    get_location_type_ids
