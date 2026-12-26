@@ -5,7 +5,7 @@ pywfm 1.0 ships three ways:
 | Package | What it contains | Where the IWFM library comes from |
 |---|---|---|
 | PyPI wheel, `py3-none-win_amd64` / `manylinux` | pywfm plus the IWFM library in `pywfm/_lib` | bundled; the Intel runtimes it needs come from Intel's PyPI packages |
-| PyPI source distribution / pure wheel | pywfm only | `PYWFM_DLL`, `pywfm.load_dll()`, or `pywfm setup-pywfm` |
+| PyPI source distribution / pure wheel | pywfm only | `PYWFM_DLL` or `pywfm.load_dll()` |
 | conda-forge `iwfm-pywfm` (noarch) | pywfm only | the conda-forge `libiwfm` package, a dependency |
 
 ## The IWFM library for a wheel
