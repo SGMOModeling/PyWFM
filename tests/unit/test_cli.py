@@ -46,6 +46,23 @@ def test_setup_pywfm_rejects_missing_path(runner, tmp_path):
 
 
 @pytest.mark.unit
+def test_setup_pywfm_copies_from_path(runner, tmp_path, monkeypatch):
+    """--path copies the library, under its own name, next to pywfm.LIB."""
+    import os
+    import pywfm
+
+    src = tmp_path / "src"
+    src.mkdir()
+    name = pywfm.dll_options[-1]
+    (src / name).write_bytes(b"not a real library")
+    dest = tmp_path / "dest"
+    monkeypatch.setattr(pywfm, "LIB", str(dest / pywfm.dll_options[0]))
+    result = runner.invoke(cli, ["setup-pywfm", "--path", str(src)])
+    assert result.exit_code == 0, result.output
+    assert (dest / name).read_bytes() == b"not a real library"
+
+
+@pytest.mark.unit
 def test_get_api_version_help(runner):
     """`pywfm get-api-version --help` is reachable."""
     result = runner.invoke(cli, ["get-api-version", "--help"])
