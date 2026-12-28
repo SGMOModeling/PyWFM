@@ -31,9 +31,11 @@
       ~IWFMZBudget.get_flow_destination_type_id_outside
       ~IWFMZBudget.get_flow_destination_type_id_streamnode
       ~IWFMZBudget.get_flow_destination_type_id_subregion
+      ~IWFMZBudget.get_kernel_version
       ~IWFMZBudget.get_land_use_type_id_gen_ag
       ~IWFMZBudget.get_land_use_type_id_native_riparian
       ~IWFMZBudget.get_land_use_type_id_nonponded_ag
+      ~IWFMZBudget.get_land_use_type_id_ponded_ag
       ~IWFMZBudget.get_land_use_type_id_refuge
       ~IWFMZBudget.get_land_use_type_id_rice
       ~IWFMZBudget.get_land_use_type_id_urban
@@ -41,6 +43,7 @@
       ~IWFMZBudget.get_land_use_type_id_urban_outdoor
       ~IWFMZBudget.get_land_use_type_ids
       ~IWFMZBudget.get_land_use_type_ids_1
+      ~IWFMZBudget.get_land_use_type_ids_2
       ~IWFMZBudget.get_last_message
       ~IWFMZBudget.get_location_type_id_bypass
       ~IWFMZBudget.get_location_type_id_diversion
@@ -55,6 +58,7 @@
       ~IWFMZBudget.get_location_type_id_streamreach
       ~IWFMZBudget.get_location_type_id_subregion
       ~IWFMZBudget.get_location_type_id_subsidenceobs
+      ~IWFMZBudget.get_location_type_id_tiledrain
       ~IWFMZBudget.get_location_type_id_tiledrainobs
       ~IWFMZBudget.get_location_type_id_zone
       ~IWFMZBudget.get_location_type_ids

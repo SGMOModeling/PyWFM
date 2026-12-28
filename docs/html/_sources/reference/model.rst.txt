@@ -47,6 +47,8 @@ Elements
    get_element_ids
    get_element_info
    get_element_spatial_info
+   get_element_areas
+   fe_interpolate
    
 Subregions
 ----------
@@ -71,6 +73,7 @@ Stratigraphy
    get_aquifer_top_elevation
    get_aquifer_bottom_elevation
    get_stratigraphy_atXYcoordinate
+   get_model_stratigraphy
    
 Lakes
 -----
@@ -154,6 +157,7 @@ Land Use
    :toctree: generated/landuse/
    
    get_n_ag_crops
+   get_land_use_areas_for_time_period
 
    
 Stream and Bypass Flows
@@ -176,6 +180,13 @@ Stream and Bypass Flows
    get_stream_tributary_inflows
    get_net_bypass_inflows
    get_actual_stream_diversions_at_some_locations
+   get_stream_evaporation
+   get_stream_pond_drains
+   get_stream_bypass_inflows
+   get_stream_net_bypass_inflows
+   get_stream_net_inflows_excluding_diversions
+   get_stream_net_inflows_excluding_diversions_and_groundwater
+   get_stream_water_supply_available
    
 
 Diversions and Pumping
@@ -188,9 +199,20 @@ Diversions and Pumping
    get_diversion_ids
    get_diversion_purpose
    get_stream_diversion_locations
+   get_stream_diversion_n_elements
+   get_stream_diversion_elements
+   get_diversion_recharge_zone
+   get_stream_required_diversions
+   get_stream_diversion_data_values
+   get_future_water_demand_for_diversion
+   compute_future_water_demands
    get_n_wells
    get_well_ids
    get_well_pumping_purpose
+   get_well_coordinates
+   get_well_perfs
+   get_n_well_elements
+   get_well_elements
    get_n_element_pumps
    get_element_pump_ids
    get_element_pump_purpose
@@ -204,6 +226,10 @@ Diversions and Pumping
    get_supply_requirement_ag_subregions
    get_supply_requirement_urban_elements
    get_supply_requirement_urban_subregions
+   get_pumping_required
+   get_pumping_actual
+   has_pumping_distribution_heads
+   get_pumping_distribution_heads
 
 Aquifer Properties
 ==================
@@ -217,6 +243,13 @@ Aquifer Properties
    get_aquifer_specific_storage
    get_aquifer_specific_yield
    get_aquifer_parameters
+   get_aquifer_transmissivity
+   get_n_parametric_grids
+   get_n_parametric_nodes
+   get_n_parametric_elements
+   get_parametric_node_coordinates
+   get_parametric_element_vertices
+   get_parametric_aquifer_parameters
 
 Simulation Results 
 ==================
@@ -227,6 +260,7 @@ Simulation Results
    get_gwheads_foralayer
    get_depth_to_water
    get_gwheads_all
+   get_gw_heads_initial_conditions
    get_subsidence_all
    get_subregion_ag_pumping_average_depth_to_water
    get_zone_ag_pumping_average_depth_to_water
@@ -261,6 +295,38 @@ Simulation Hydrographs
    get_n_hydrograph_types
    get_hydrograph_type_list
 
+Budgets
+=======
+
+.. autosummary::
+   :toctree: generated/modelbudget/
+
+   get_n_budgets
+   get_budget_list
+   get_budget_n_columns
+   get_budget_column_titles
+   get_budget_time_series
+   get_budget_monthly_average_flows
+   get_budget_annual_flows
+   get_budget_cumulative_gw_storage_change
+   get_budget_annual_cumulative_gw_storage_change
+
+Zone Budgets
+============
+
+.. autosummary::
+   :toctree: generated/modelzbudget/
+
+   get_n_zbudgets
+   get_zbudget_list
+   get_zbudget_n_columns
+   get_zbudget_column_titles
+   get_zbudget_time_series
+   get_zbudget_monthly_average_flows
+   get_zbudget_annual_flows
+   get_zbudget_cumulative_gw_storage_change
+   get_zbudget_annual_cumulative_gw_storage_change
+
 Plotting
 ========
 
@@ -288,14 +354,13 @@ Model Simulation
    close_log_file
    get_last_message
    log_last_message
-   set_preprocessor_path
-   set_simulation_path
    turn_supply_adjustment_on_off
    set_supply_adjustment_max_iterations
    set_supply_adjustment_tolerance
    simulate_all
    simulate_for_an_interval
    simulate_for_one_timestep
+   simulate_transport_for_one_time_step
    print_results
    is_end_of_simulation
 
@@ -310,6 +375,7 @@ General
    is_model_instantiated
    delete_inquiry_data_file
    get_version
+   get_kernel_version
 
 Private Methods
 ===============
@@ -353,13 +419,20 @@ IWFM-Internal
    get_flow_destination_type_id_streamnode
    get_flow_destination_type_id_subregion
    get_land_use_type_ids
+   get_land_use_type_ids_1
+   get_land_use_type_ids_2
    get_land_use_type_id_gen_ag
    get_land_use_type_id_native_riparian
    get_land_use_type_id_nonponded_ag
+   get_land_use_type_id_ponded_ag
    get_land_use_type_id_refuge
    get_land_use_type_id_rice
    get_land_use_type_id_urban
+   get_land_use_type_id_urban_indoor
+   get_land_use_type_id_urban_outdoor
    get_location_type_id_element
+   get_location_type_id_bypass
+   get_location_type_id_diversion
    get_location_type_id_gwheadobs
    get_location_type_id_lake
    get_location_type_id_node
@@ -370,9 +443,11 @@ IWFM-Internal
    get_location_type_id_streamreach
    get_location_type_id_subregion
    get_location_type_id_subsidenceobs
+   get_location_type_id_tiledrain
    get_location_type_id_tiledrainobs
    get_location_type_id_zone
    get_location_type_ids
+   get_location_type_ids_1
    get_supply_type_id_diversion
    get_supply_type_id_elempump
    get_supply_type_id_well

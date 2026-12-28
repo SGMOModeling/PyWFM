@@ -6,74 +6,79 @@ PyWFM Documentation
 
 **Current Version**: |release|
 
-pywfm is a python package that exposes the functionality of the IWFM API
+pywfm is a Python interface to the IWFM C API. It runs IWFM simulations from
+Python, queries a completed model's inputs and results, and processes budgets
+and zone budgets, all with standard Python objects: strings, ints, floats,
+lists, NumPy arrays and pandas DataFrames.
+
+.. note::
+   pywfm 1.0 works with both generations of the IWFM library: the stock DWR
+   releases (2024.2.1594 and later) and the handle-based 2026.0.1848 fork.
+   See :doc:`IWFM Libraries <libraries>` to choose one, and
+   :doc:`Migrating to 1.0 <migrating>` if you are coming from pywfm 0.2.x or 0.3.x.
+
+   pywfm 1.0 does not support the 2015-series libraries (2015.0.1273,
+   2015.0.1403, 2015.1.1443). Use pywfm 0.2.x for those (see
+   :doc:`installation/anaconda`).
 
 .. warning::
-   IWFM Applications simulated with a different version of IWFM than used with pywfm may fail silently.
-   In these cases, users should be able to rerun the model with the same version of IWFM as the IWFM API included with pywfm.
-   If you do not plan to rerun the model, install the version of pywfm with the same IWFM API, if available.
-
-.. versionadded:: 0.2.6
-   pywfm now includes the capability to instantiate multiple models simultaneously and toggle between them. This was added in version 2024.0.1594 of the IWFM API.
-
-.. deprecated:: 0.2.6
-   pywfm no longer includes an indicator for the version of the IWFM API in the pywfm version. See the Installation documentation for details on how to install the latest version.
-
-   .. versionadded:: 0.2.2
-      pywfm now includes an indicator for the version of the IWFM API in the version
-      
-      Prior versions of pywfm still use this approach as shown below.
-      
-      
-      +----------------------+------------------+
-      | pywfm 0.2.5.1273     | IWFM 2015.0.1273 |
-      +----------------------+------------------+
-      | pywfm 0.2.5.1403     | IWFM 2015.0.1403 |
-      +----------------------+------------------+
-      | pywfm 0.2.4.1443     | IWFM 2015.1.1443 |
-      +----------------------+------------------+
-
+   Read a model with the IWFM version that simulated it. A model simulated
+   with a different version may give wrong results without an error. Either
+   rerun the model with the version pywfm uses, or install the IWFM library
+   that matches the model (see :doc:`IWFM Libraries <libraries>`).
 
 --------
 Overview
 --------
 
-The pywfm library includes 4 classes:
+pywfm has four classes:
 
-   * :doc:`IWFMModel <reference/model>`
-   * :doc:`IWFMBudget <reference/budget>`
-   * :doc:`IWFMZBudget <reference/zbudget>`
-   * :doc:`IWFMMiscellaneous <reference/misc>`
+   * :doc:`IWFMModel <reference/model>`: a model's preprocessor and simulation
+     data, either in inquiry mode (a model that has already been simulated) or
+     in simulation mode (step a model through time from Python)
+   * :doc:`IWFMBudget <reference/budget>`: budget output files (HDF5)
+   * :doc:`IWFMZBudget <reference/zbudget>`: zone budget output files (HDF5)
+   * :doc:`IWFMMiscellaneous <reference/misc>`: the base class of the other
+     three, with IWFM's internal type IDs, date utilities and logging
 
-.. versionadded:: 0.2.5
-   pywfm now allows the IWFMMiscellaneous class to be instantiated directly. This was done to allow the addition of convenience scripts in a command line interface (CLI)
-   It also reduces duplication of code because each class was calling ctypes.CDLL when it can be called once in IWFMMiscellaneous and inherited by the other classes.
-   Users can still access all the functionality of IWFMMiscellaneous via IWFMModel, IWFMBudget, and IWFMZBudget classes.
-
-
+The ``pywfm.supply`` module records the supplies of a supply adjustment run
+and writes input files that specify them as fixed data (handle-based library
+only).
 
 ------
 Design
 ------
 
-The pywfm library wraps each of the IWFM API procedures so that the user does not have to deal with the IWFM API syntax directly. Instead, users familiar with python can work with standard python objects such as strings, ints, floats, lists, and numpy arrays.
+The pywfm library wraps each of the IWFM API procedures so that the user does
+not have to deal with the IWFM API syntax directly. Instead, users familiar
+with python can work with standard python objects such as strings, ints,
+floats, lists, and numpy arrays.
 
-Many parts of the IWFM API are handled internally allowing the user to provide only a few pieces of required information to obtain results.
+Many parts of the IWFM API are handled internally allowing the user to
+provide only a few pieces of required information to obtain results.
+
+pywfm loads the IWFM library the first time a model, budget or zone budget
+object is created, not at import. It runs every library call on a worker
+thread with a large stack, because IWFM models need far more stack than a
+Python thread has.
 
 .. note::
-   The IWFM API is contained within a dynamic link library (DLL) and may be referred to as the IWFM DLL
+   The IWFM API is contained within a shared library (a DLL on Windows) and
+   may be referred to as the IWFM DLL or the IWFM library.
 
 .. toctree::
    :maxdepth: 1
    :hidden:
-   
+
    Installation <installation/index>
+   IWFM Libraries <libraries>
    Tutorial <tutorial/index>
    API Reference <reference/index>
+   Migrating to 1.0 <migrating>
 
 .. container:: button
 
-    :doc:`Installation <installation/index>` :doc:`Tutorial <tutorial/index>` 
+    :doc:`Installation <installation/index>` :doc:`IWFM Libraries <libraries>` :doc:`Tutorial <tutorial/index>`
     :doc:`API Reference <reference/index>` `IWFM <https://water.ca.gov/Library/Modeling-and-Analysis/Modeling-Platforms/Integrated-Water-Flow-Model>`_
 
 

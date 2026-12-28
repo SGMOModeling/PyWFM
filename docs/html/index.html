@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>PyWFM Documentation &#8212; PyWFM 0.2.6 documentation</title>
+    <title>PyWFM Documentation &#8212; PyWFM 1.0.0rc2 documentation</title>
   
   
   
@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=310747eb" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
   <script src="_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
 
-    <script src="_static/documentation_options.js?v=fc7d8818"></script>
+    <script src="_static/documentation_options.js?v=40394f06"></script>
     <script src="_static/doctools.js?v=888ff710"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,8 +121,8 @@
       
     
     
-    <img src="_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 0.2.6 documentation - Home"/>
-    <script>document.write(`<img src="_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 0.2.6 documentation - Home"/>`);</script>
+    <img src="_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 1.0.0rc2 documentation - Home"/>
+    <script>document.write(`<img src="_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 1.0.0rc2 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -145,6 +145,13 @@
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="libraries.html">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="tutorial/index.html">
                         Tutorial
                       </a>
@@ -154,6 +161,13 @@
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="reference/index.html">
                         API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="migrating.html">
+                        Migrating to 1.0
                       </a>
                     </li>
                 
@@ -249,6 +263,13 @@ document.write(`
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="libraries.html">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="tutorial/index.html">
                         Tutorial
                       </a>
@@ -258,6 +279,13 @@ document.write(`
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="reference/index.html">
                         API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="migrating.html">
+                        Migrating to 1.0
                       </a>
                     </li>
                 
@@ -311,66 +339,67 @@ document.write(`
                   
   <section id="pywfm-documentation">
 <h1>PyWFM Documentation<a class="headerlink" href="#pywfm-documentation" title="Link to this heading">#</a></h1>
-<p><strong>Current Version</strong>: 0.2.6</p>
-<p>pywfm is a python package that exposes the functionality of the IWFM API</p>
+<p><strong>Current Version</strong>: 1.0.0rc2</p>
+<p>pywfm is a Python interface to the IWFM C API. It runs IWFM simulations from
+Python, queries a completed model’s inputs and results, and processes budgets
+and zone budgets, all with standard Python objects: strings, ints, floats,
+lists, NumPy arrays and pandas DataFrames.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>pywfm 1.0 works with both generations of the IWFM library: the stock DWR
+releases (2024.2.1594 and later) and the handle-based 2026.0.1848 fork.
+See <a class="reference internal" href="libraries.html"><span class="doc">IWFM Libraries</span></a> to choose one, and
+<a class="reference internal" href="migrating.html"><span class="doc">Migrating to 1.0</span></a> if you are coming from pywfm 0.2.x or 0.3.x.</p>
+<p>pywfm 1.0 does not support the 2015-series libraries (2015.0.1273,
+2015.0.1403, 2015.1.1443). Use pywfm 0.2.x for those (see
+<a class="reference internal" href="installation/anaconda.html"><span class="doc">Installation using conda</span></a>).</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>IWFM Applications simulated with a different version of IWFM than used with pywfm may fail silently.
-In these cases, users should be able to rerun the model with the same version of IWFM as the IWFM API included with pywfm.
-If you do not plan to rerun the model, install the version of pywfm with the same IWFM API, if available.</p>
-</div>
-<div class="versionadded">
-<p><span class="versionmodified added">New in version 0.2.6: </span>pywfm now includes the capability to instantiate multiple models simultaneously and toggle between them. This was added in version 2024.0.1594 of the IWFM API.</p>
-</div>
-<div class="deprecated">
-<p><span class="versionmodified deprecated">Deprecated since version 0.2.6: </span>pywfm no longer includes an indicator for the version of the IWFM API in the pywfm version. See the Installation documentation for details on how to install the latest version.</p>
-<div class="versionadded">
-<p><span class="versionmodified added">New in version 0.2.2: </span>pywfm now includes an indicator for the version of the IWFM API in the version</p>
-<p>Prior versions of pywfm still use this approach as shown below.</p>
-<table class="table">
-<tbody>
-<tr class="row-odd"><td><p>pywfm 0.2.5.1273</p></td>
-<td><p>IWFM 2015.0.1273</p></td>
-</tr>
-<tr class="row-even"><td><p>pywfm 0.2.5.1403</p></td>
-<td><p>IWFM 2015.0.1403</p></td>
-</tr>
-<tr class="row-odd"><td><p>pywfm 0.2.4.1443</p></td>
-<td><p>IWFM 2015.1.1443</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p>Read a model with the IWFM version that simulated it. A model simulated
+with a different version may give wrong results without an error. Either
+rerun the model with the version pywfm uses, or install the IWFM library
+that matches the model (see <a class="reference internal" href="libraries.html"><span class="doc">IWFM Libraries</span></a>).</p>
 </div>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>The pywfm library includes 4 classes:</p>
+<p>pywfm has four classes:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p><a class="reference internal" href="reference/model.html"><span class="doc">IWFMModel</span></a></p></li>
-<li><p><a class="reference internal" href="reference/budget.html"><span class="doc">IWFMBudget</span></a></p></li>
-<li><p><a class="reference internal" href="reference/zbudget.html"><span class="doc">IWFMZBudget</span></a></p></li>
-<li><p><a class="reference internal" href="reference/misc.html"><span class="doc">IWFMMiscellaneous</span></a></p></li>
+<li><p><a class="reference internal" href="reference/model.html"><span class="doc">IWFMModel</span></a>: a model’s preprocessor and simulation
+data, either in inquiry mode (a model that has already been simulated) or
+in simulation mode (step a model through time from Python)</p></li>
+<li><p><a class="reference internal" href="reference/budget.html"><span class="doc">IWFMBudget</span></a>: budget output files (HDF5)</p></li>
+<li><p><a class="reference internal" href="reference/zbudget.html"><span class="doc">IWFMZBudget</span></a>: zone budget output files (HDF5)</p></li>
+<li><p><a class="reference internal" href="reference/misc.html"><span class="doc">IWFMMiscellaneous</span></a>: the base class of the other
+three, with IWFM’s internal type IDs, date utilities and logging</p></li>
 </ul>
 </div></blockquote>
-<div class="versionadded">
-<p><span class="versionmodified added">New in version 0.2.5: </span>pywfm now allows the IWFMMiscellaneous class to be instantiated directly. This was done to allow the addition of convenience scripts in a command line interface (CLI)
-It also reduces duplication of code because each class was calling ctypes.CDLL when it can be called once in IWFMMiscellaneous and inherited by the other classes.
-Users can still access all the functionality of IWFMMiscellaneous via IWFMModel, IWFMBudget, and IWFMZBudget classes.</p>
-</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">pywfm.supply</span></code> module records the supplies of a supply adjustment run
+and writes input files that specify them as fixed data (handle-based library
+only).</p>
 </section>
 <section id="design">
 <h2>Design<a class="headerlink" href="#design" title="Link to this heading">#</a></h2>
-<p>The pywfm library wraps each of the IWFM API procedures so that the user does not have to deal with the IWFM API syntax directly. Instead, users familiar with python can work with standard python objects such as strings, ints, floats, lists, and numpy arrays.</p>
-<p>Many parts of the IWFM API are handled internally allowing the user to provide only a few pieces of required information to obtain results.</p>
+<p>The pywfm library wraps each of the IWFM API procedures so that the user does
+not have to deal with the IWFM API syntax directly. Instead, users familiar
+with python can work with standard python objects such as strings, ints,
+floats, lists, and numpy arrays.</p>
+<p>Many parts of the IWFM API are handled internally allowing the user to
+provide only a few pieces of required information to obtain results.</p>
+<p>pywfm loads the IWFM library the first time a model, budget or zone budget
+object is created, not at import. It runs every library call on a worker
+thread with a large stack, because IWFM models need far more stack than a
+Python thread has.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The IWFM API is contained within a dynamic link library (DLL) and may be referred to as the IWFM DLL</p>
+<p>The IWFM API is contained within a shared library (a DLL on Windows) and
+may be referred to as the IWFM DLL or the IWFM library.</p>
 </div>
 <div class="toctree-wrapper compound">
 </div>
 <div class="button docutils container">
-<p><a class="reference internal" href="installation/index.html"><span class="doc">Installation</span></a> <a class="reference internal" href="tutorial/index.html"><span class="doc">Tutorial</span></a>
+<p><a class="reference internal" href="installation/index.html"><span class="doc">Installation</span></a> <a class="reference internal" href="libraries.html"><span class="doc">IWFM Libraries</span></a> <a class="reference internal" href="tutorial/index.html"><span class="doc">Tutorial</span></a>
 <a class="reference internal" href="reference/index.html"><span class="doc">API Reference</span></a> <a class="reference external" href="https://water.ca.gov/Library/Modeling-and-Analysis/Modeling-Platforms/Integrated-Water-Flow-Model">IWFM</a></p>
 </div>
 </section>

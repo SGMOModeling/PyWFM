@@ -14,6 +14,7 @@
    .. autosummary::
    
       ~IWFMBudget.__init__
+      ~IWFMBudget.are_n_columns_same
       ~IWFMBudget.close_budget_file
       ~IWFMBudget.close_log_file
       ~IWFMBudget.get_budget_type_ids
@@ -30,9 +31,11 @@
       ~IWFMBudget.get_flow_destination_type_id_outside
       ~IWFMBudget.get_flow_destination_type_id_streamnode
       ~IWFMBudget.get_flow_destination_type_id_subregion
+      ~IWFMBudget.get_kernel_version
       ~IWFMBudget.get_land_use_type_id_gen_ag
       ~IWFMBudget.get_land_use_type_id_native_riparian
       ~IWFMBudget.get_land_use_type_id_nonponded_ag
+      ~IWFMBudget.get_land_use_type_id_ponded_ag
       ~IWFMBudget.get_land_use_type_id_refuge
       ~IWFMBudget.get_land_use_type_id_rice
       ~IWFMBudget.get_land_use_type_id_urban
@@ -40,6 +43,7 @@
       ~IWFMBudget.get_land_use_type_id_urban_outdoor
       ~IWFMBudget.get_land_use_type_ids
       ~IWFMBudget.get_land_use_type_ids_1
+      ~IWFMBudget.get_land_use_type_ids_2
       ~IWFMBudget.get_last_message
       ~IWFMBudget.get_location_names
       ~IWFMBudget.get_location_type_id_bypass
@@ -55,6 +59,7 @@
       ~IWFMBudget.get_location_type_id_streamreach
       ~IWFMBudget.get_location_type_id_subregion
       ~IWFMBudget.get_location_type_id_subsidenceobs
+      ~IWFMBudget.get_location_type_id_tiledrain
       ~IWFMBudget.get_location_type_id_tiledrainobs
       ~IWFMBudget.get_location_type_id_zone
       ~IWFMBudget.get_location_type_ids

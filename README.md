@@ -35,7 +35,7 @@ stock DWR library, add its version, for example `iwfmdll=2025.0.1747` or
 **pip** (Windows and Linux). The wheels bundle the 2026.0.1848 fork library
 and install the Intel Fortran and OpenMP runtimes it needs
 (`intel-fortran-rt`, `intel-openmp`) from PyPI. `--pre` is needed while 1.0
-is a release candidate; without it pip installs 0.2.5:
+is a release candidate; without it pip installs 0.2.8:
 
 ```bash
 pip install --pre iwfm-pywfm

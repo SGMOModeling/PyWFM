@@ -57,8 +57,8 @@ Set Paths to the Preprocessor Input File and Simulation Input File
    
 .. important::
 
-   These paths assume this code is saved in the simulation folder of the Sample Model and the DLL is in a location
-   relative to the simulation folder
+   These paths assume this code is saved in the simulation folder of the Sample Model.
+   pywfm finds the IWFM library as described in :doc:`../libraries`.
    
 
 Create the Model Object and Run the Simulation

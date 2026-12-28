@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Installation using Anaconda &#8212; PyWFM 0.2.6 documentation</title>
+    <title>Installation using conda &#8212; PyWFM 1.0.0rc2 documentation</title>
   
   
   
@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=310747eb" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
   <script src="../_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
 
-    <script src="../_static/documentation_options.js?v=fc7d8818"></script>
+    <script src="../_static/documentation_options.js?v=40394f06"></script>
     <script src="../_static/doctools.js?v=888ff710"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -44,7 +44,7 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Installation using Python" href="python.html" />
+    <link rel="next" title="Installation using pip" href="python.html" />
     <link rel="prev" title="Installation" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -122,8 +122,8 @@
       
     
     
-    <img src="../_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 0.2.6 documentation - Home"/>
-    <script>document.write(`<img src="../_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 0.2.6 documentation - Home"/>`);</script>
+    <img src="../_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 1.0.0rc2 documentation - Home"/>
+    <script>document.write(`<img src="../_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 1.0.0rc2 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -146,6 +146,13 @@
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../libraries.html">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="../tutorial/index.html">
                         Tutorial
                       </a>
@@ -155,6 +162,13 @@
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="../reference/index.html">
                         API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../migrating.html">
+                        Migrating to 1.0
                       </a>
                     </li>
                 
@@ -248,6 +262,13 @@ document.write(`
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../libraries.html">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="../tutorial/index.html">
                         Tutorial
                       </a>
@@ -257,6 +278,13 @@ document.write(`
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="../reference/index.html">
                         API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../migrating.html">
+                        Migrating to 1.0
                       </a>
                     </li>
                 
@@ -291,8 +319,8 @@ document.write(`
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Installation using Anaconda</a></li>
-<li class="toctree-l1"><a class="reference internal" href="python.html">Installation using Python</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Installation using conda</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Installation using pip</a></li>
 </ul>
 </div>
 </nav></div>
@@ -350,78 +378,130 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="installation-using-anaconda">
-<h1>Installation using Anaconda<a class="headerlink" href="#installation-using-anaconda" title="Link to this heading">#</a></h1>
-<section id="make-sure-anaconda-is-installed">
-<h2>1. Make sure anaconda is installed<a class="headerlink" href="#make-sure-anaconda-is-installed" title="Link to this heading">#</a></h2>
+  <section id="installation-using-conda">
+<h1>Installation using conda<a class="headerlink" href="#installation-using-conda" title="Link to this heading">#</a></h1>
+<section id="install-conda">
+<h2>1. Install conda<a class="headerlink" href="#install-conda" title="Link to this heading">#</a></h2>
 <blockquote>
-<div><p>In the start menu, type anaconda prompt. If it appears, then anaconda is installed.</p>
+<div><p>We recommend <a class="reference external" href="https://conda-forge.org/download/">Miniforge</a>. Anaconda
+and Miniconda work too.</p>
+<p>Open the Miniforge Prompt (or the Anaconda Prompt) from the start menu.
+On Linux, open a terminal.</p>
+</div></blockquote>
+</section>
+<section id="create-an-environment-with-pywfm">
+<h2>2. Create an environment with pywfm<a class="headerlink" href="#create-an-environment-with-pywfm" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>pywfm<span class="w"> </span>-c<span class="w"> </span>cadwr-sgmo/label/rc<span class="w"> </span>-c<span class="w"> </span>cadwr-sgmo<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>iwfm-pywfm<span class="o">=</span><span class="m">1</span>.0.0rc2
+</pre></div>
+</div>
+<p>The three channels are all needed:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cadwr-sgmo/label/rc</span></code> has the pywfm 1.0 release candidates;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cadwr-sgmo</span></code> has the IWFM library (the <code class="docutils literal notranslate"><span class="pre">iwfmdll</span></code> package);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conda-forge</span></code> has Python and pywfm’s other dependencies.</p></li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>To install anaconda:</p>
-<p>go to <a class="reference external" href="https://www.anaconda.com/products/individual">https://www.anaconda.com/products/individual</a></p>
+<p>pywfm 1.0 works with Python 3.10 and later. conda installs the newest
+Python unless you add a version, for example <code class="docutils literal notranslate"><span class="pre">python=3.12</span></code>.</p>
 </div>
 </div></blockquote>
 </section>
-<section id="open-anaconda-prompt-and-create-a-new-virtual-environment">
-<h2>2. Open anaconda prompt and create a new virtual environment<a class="headerlink" href="#open-anaconda-prompt-and-create-a-new-virtual-environment" title="Link to this heading">#</a></h2>
+<section id="activate-the-environment">
+<h2>3. Activate the environment<a class="headerlink" href="#activate-the-environment" title="Link to this heading">#</a></h2>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>&lt;env_name&gt;
-</pre></div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>pywfm has been tested using python 3.7.9, 3.7.11, 3.10.2, 3.11.7, 3.12.2, 3.13.11</p>
-</div>
-</div></blockquote>
-</section>
-<section id="activate-the-conda-environment-you-created">
-<h2>3. Activate the conda environment you created<a class="headerlink" href="#activate-the-conda-environment-you-created" title="Link to this heading">#</a></h2>
-<blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>&lt;env_name&gt;
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>pywfm
 </pre></div>
 </div>
 </div></blockquote>
 </section>
-<section id="install-pywfm">
-<h2>4. Install pywfm<a class="headerlink" href="#install-pywfm" title="Link to this heading">#</a></h2>
+<section id="check-the-installation">
+<h2>4. Check the installation<a class="headerlink" href="#check-the-installation" title="Link to this heading">#</a></h2>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>iwfm-pywfm
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pywfm<span class="w"> </span>get-api-version
 </pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This will install the latest version of the iwfm dll (IWFM 2025.0.1747)</p>
-</div>
-<p>If you want to install pywfm with version 2015.0.1273 of the dll, use:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>iwfm-pywfm<span class="w"> </span><span class="nv">iwfmdll</span><span class="o">=</span><span class="m">2015</span>.0.1273
+<p>This prints the IWFM version, the path of the library pywfm found, and its
+API generation (<code class="docutils literal notranslate"><span class="pre">handle</span></code> or <code class="docutils literal notranslate"><span class="pre">switch</span></code>; see <a class="reference internal" href="../libraries.html"><span class="doc">IWFM Libraries</span></a>).</p>
+</div></blockquote>
+</section>
+<section id="choosing-the-iwfm-library">
+<h2>Choosing the IWFM library<a class="headerlink" href="#choosing-the-iwfm-library" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p>By default conda installs the newest <code class="docutils literal notranslate"><span class="pre">iwfmdll</span></code> package, 2026.0.1848,
+which is the handle-based fork library. To use a stock DWR library instead,
+add its version to the command in step 2:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>pywfm<span class="w"> </span>-c<span class="w"> </span>cadwr-sgmo/label/rc<span class="w"> </span>-c<span class="w"> </span>cadwr-sgmo<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>iwfm-pywfm<span class="o">=</span><span class="m">1</span>.0.0rc2<span class="w"> </span><span class="nv">iwfmdll</span><span class="o">=</span><span class="m">2025</span>.0.1747
 </pre></div>
 </div>
-<p>Currently, the following versions of the IWFM DLL are available via conda:</p>
+<p>These versions of the IWFM library are available on the <code class="docutils literal notranslate"><span class="pre">cadwr-sgmo</span></code>
+channel:</p>
 <table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>IWFM API Version</p></th>
-<th class="head"><p>pywfm Version</p></th>
+<tr class="row-odd"><th class="head"><p>iwfmdll version</p></th>
+<th class="head"><p>Library</p></th>
+<th class="head"><p>API generation</p></th>
+<th class="head"><p>pywfm versions</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>2015.0.1273</p></td>
-<td><p>0.2.6</p></td>
+<tr class="row-even"><td><p>2026.0.1848</p></td>
+<td><p>handle-based fork</p></td>
+<td><p>handle</p></td>
+<td><p>1.0</p></td>
 </tr>
-<tr class="row-odd"><td><p>2015.0.1403</p></td>
-<td><p>0.2.6</p></td>
+<tr class="row-odd"><td><p>2025.0.1747</p></td>
+<td><p>stock DWR</p></td>
+<td><p>switch</p></td>
+<td><p>0.2.8, 1.0</p></td>
 </tr>
-<tr class="row-even"><td><p>2015.1.1443</p></td>
-<td><p>0.2.6</p></td>
+<tr class="row-even"><td><p>2024.2.1594</p></td>
+<td><p>stock DWR</p></td>
+<td><p>switch</p></td>
+<td><p>0.2.8, 1.0</p></td>
 </tr>
-<tr class="row-odd"><td><p>2024.2.1594</p></td>
-<td><p>0.2.6</p></td>
+<tr class="row-odd"><td><p>2015.1.1443</p></td>
+<td><p>stock DWR</p></td>
+<td></td>
+<td><p>0.2.8</p></td>
 </tr>
-<tr class="row-even"><td><p>2025.0.1747</p></td>
-<td><p>0.2.6</p></td>
+<tr class="row-even"><td><p>2015.0.1403</p></td>
+<td><p>stock DWR</p></td>
+<td></td>
+<td><p>0.2.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>2015.0.1273</p></td>
+<td><p>stock DWR</p></td>
+<td></td>
+<td><p>0.2.8</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">iwfmdll</span></code> 2026.0.1848 package is the handle-based fork build, not
+the stock DWR 2026.0.1848 release. To use the stock 2026.0.1848 library,
+see <a class="reference internal" href="../libraries.html"><span class="doc">IWFM Libraries</span></a>.</p>
+</div>
+</div></blockquote>
+</section>
+<section id="installing-pywfm-0-2-x">
+<h2>Installing pywfm 0.2.x<a class="headerlink" href="#installing-pywfm-0-2-x" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p>pywfm 1.0 does not support the 2015-series libraries. To use one of them,
+install pywfm 0.2.8 with the library version you need:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>pywfm02<span class="w"> </span>-c<span class="w"> </span>cadwr-sgmo<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>iwfm-pywfm<span class="o">=</span><span class="m">0</span>.2.8<span class="w"> </span><span class="nv">iwfmdll</span><span class="o">=</span><span class="m">2015</span>.0.1273
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Use pywfm 0.2.7 or later. pywfm 0.2.6 and earlier look for the IWFM DLL in
+a folder relative to their own location, and conda-forge’s Python 3.15 and
+later install packages one folder deeper, so <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">pywfm</span></code> fails with
+<code class="docutils literal notranslate"><span class="pre">FileNotFoundError:</span> <span class="pre">No</span> <span class="pre">IWFM</span> <span class="pre">API</span> <span class="pre">DLL</span> <span class="pre">was</span> <span class="pre">found.</span></code> If you must use 0.2.6,
+add <code class="docutils literal notranslate"><span class="pre">python=3.13</span></code> to the command.</p>
+</div>
 </div></blockquote>
 </section>
 </section>
@@ -450,7 +530,7 @@ document.write(`
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Installation using Python</p>
+        <p class="prev-next-title">Installation using pip</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -472,10 +552,12 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-sure-anaconda-is-installed">1. Make sure anaconda is installed</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-anaconda-prompt-and-create-a-new-virtual-environment">2. Open anaconda prompt and create a new virtual environment</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#activate-the-conda-environment-you-created">3. Activate the conda environment you created</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-pywfm">4. Install pywfm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-conda">1. Install conda</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-an-environment-with-pywfm">2. Create an environment with pywfm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#activate-the-environment">3. Activate the environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-installation">4. Check the installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-iwfm-library">Choosing the IWFM library</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-pywfm-0-2-x">Installing pywfm 0.2.x</a></li>
 </ul>
   </nav></div>
 

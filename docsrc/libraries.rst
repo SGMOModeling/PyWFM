@@ -135,8 +135,8 @@ In a conda environment you can also switch to another stock release by
 installing its ``iwfmdll`` package (see :doc:`installation/anaconda`).
 
 .. note::
-   pywfm 1.0 removed ``pywfm setup-pywfm``. It installed the library for pip
-   installs of 0.2.5 and earlier, whose wheel had none.
+   pywfm 1.0 removed ``pywfm setup-pywfm``. It installs the library for pip
+   installs of pywfm 0.2.x, whose wheel has none.
 
 Several models at once
 ======================

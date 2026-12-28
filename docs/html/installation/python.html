@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Installation using Python &#8212; PyWFM 0.2.6 documentation</title>
+    <title>Installation using pip &#8212; PyWFM 1.0.0rc2 documentation</title>
   
   
   
@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=310747eb" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
   <script src="../_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
 
-    <script src="../_static/documentation_options.js?v=fc7d8818"></script>
+    <script src="../_static/documentation_options.js?v=40394f06"></script>
     <script src="../_static/doctools.js?v=888ff710"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -44,8 +44,8 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Tutorials" href="../tutorial/index.html" />
-    <link rel="prev" title="Installation using Anaconda" href="anaconda.html" />
+    <link rel="next" title="IWFM Libraries" href="../libraries.html" />
+    <link rel="prev" title="Installation using conda" href="anaconda.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -122,8 +122,8 @@
       
     
     
-    <img src="../_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 0.2.6 documentation - Home"/>
-    <script>document.write(`<img src="../_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 0.2.6 documentation - Home"/>`);</script>
+    <img src="../_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 1.0.0rc2 documentation - Home"/>
+    <script>document.write(`<img src="../_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 1.0.0rc2 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -146,6 +146,13 @@
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../libraries.html">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="../tutorial/index.html">
                         Tutorial
                       </a>
@@ -155,6 +162,13 @@
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="../reference/index.html">
                         API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../migrating.html">
+                        Migrating to 1.0
                       </a>
                     </li>
                 
@@ -248,6 +262,13 @@ document.write(`
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../libraries.html">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="../tutorial/index.html">
                         Tutorial
                       </a>
@@ -257,6 +278,13 @@ document.write(`
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="../reference/index.html">
                         API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../migrating.html">
+                        Migrating to 1.0
                       </a>
                     </li>
                 
@@ -291,8 +319,8 @@ document.write(`
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="anaconda.html">Installation using Anaconda</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Installation using Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="anaconda.html">Installation using conda</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Installation using pip</a></li>
 </ul>
 </div>
 </nav></div>
@@ -350,89 +378,72 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="installation-using-python">
-<h1>Installation using Python<a class="headerlink" href="#installation-using-python" title="Link to this heading">#</a></h1>
-<section id="make-sure-python-3-is-installed-on-your-computer-and-pip-runs-from-the-command-line">
-<h2>1. Make sure python 3 <a class="footnote-reference brackets" href="#pythonversion" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> is installed on your computer and pip runs from the command line<a class="headerlink" href="#make-sure-python-3-is-installed-on-your-computer-and-pip-runs-from-the-command-line" title="Link to this heading">#</a></h2>
+  <section id="installation-using-pip">
+<h1>Installation using pip<a class="headerlink" href="#installation-using-pip" title="Link to this heading">#</a></h1>
+<section id="check-your-python-version">
+<h2>1. Check your Python version<a class="headerlink" href="#check-your-python-version" title="Link to this heading">#</a></h2>
 <blockquote>
-<div><p>To check your python version, open command prompt and type:</p>
+<div><p>pywfm 1.0 needs 64-bit Python 3.10 or later. To check your version, open a
+command prompt and type:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>--version
 </pre></div>
 </div>
-<img alt="command prompt window showing command to check python version" src="../_images/checkpythonversion.png" />
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>if this command does not work, you will need to either install python or add python to the Path Environment Variable</p>
-<p>To install python:</p>
-<p>go to: <a class="reference external" href="https://www.python.org/">https://www.python.org/</a></p>
-<p>or</p>
-<p>go to <a class="reference external" href="https://www.anaconda.com/products/individual">https://www.anaconda.com/products/individual</a></p>
+<p>If this command does not work, install Python from
+<a class="reference external" href="https://www.python.org/">https://www.python.org/</a> or add it to the Path environment variable.</p>
 </div>
 </div></blockquote>
 </section>
-<section id="download-the-pywfm-python-code">
-<h2>2. Download the pywfm python code<a class="headerlink" href="#download-the-pywfm-python-code" title="Link to this heading">#</a></h2>
+<section id="create-a-virtual-environment-recommended">
+<h2>2. Create a virtual environment (recommended)<a class="headerlink" href="#create-a-virtual-environment-recommended" title="Link to this heading">#</a></h2>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/SGMOModeling/PyWFM.git
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>pywfm-env
 </pre></div>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>if pywfm is already installed and you want to install the latest version
-it is recommended to uninstall first as pip may not see a difference between
-the version installed and the updates.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>uninstall<span class="w"> </span>pywfm
+<p>Activate it on Windows with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pywfm-env<span class="se">\S</span>cripts<span class="se">\a</span>ctivate
 </pre></div>
 </div>
-</div>
-<p>or</p>
-<p>go to <a class="github reference external" href="https://github.com/SGMOModeling/PyWFM">SGMOModeling/PyWFM</a> and download the code as a ZIP archive.</p>
-<img alt="github link to download pywfm module" src="../_images/CodeDownload.png" />
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>By downloading the ZIP archive of the pywfm package, the module can be upzipped and placed
-in a location of the users choice. a .pth file containing the path to the pywfm package can
-be saved in the site-packages folder of the python installation.</p>
-<p>For example, with an ArcGIS Pro python environment the site packages folder for a cloned
-environment may be located here:</p>
-<p>C:\Users\&lt;UserName&gt;\AppData\Local\ESRI\conda\envs\&lt;VirtualEnvironmentName&gt;\Lib\site-packages</p>
-</div>
-</div></blockquote>
-</section>
-<section id="download-the-latest-version-of-iwfm">
-<h2>3. Download the latest version of IWFM<a class="headerlink" href="#download-the-latest-version-of-iwfm" title="Link to this heading">#</a></h2>
-<blockquote>
-<div><p>Go to <a class="reference external" href="https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model">https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model</a></p>
-<p>Click on the download button next to the latest version of IWFM</p>
-<img alt="Download IWFM from the CNRA Open Data Platform" src="../_images/DownloadIWFM.png" />
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>Downloading IWFM includes the IWFM dll that the pywfm python module is dependent on to work</p>
-</div>
-</div></blockquote>
-</section>
-<section id="copy-iwfm2015-c-x64-dll-to-the-library-bin-folder-in-your-python-installation-or-virtual-environment">
-<h2>4. Copy IWFM2015_C_x64.dll to the Library/bin folder in your python installation or virtual environment<a class="headerlink" href="#copy-iwfm2015-c-x64-dll-to-the-library-bin-folder-in-your-python-installation-or-virtual-environment" title="Link to this heading">#</a></h2>
-<blockquote>
-<div><div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>if this is not done, pywfm will not work as-is. The path to the dll could be updated in the pywfm __init__.py file</p>
-</div>
-</div></blockquote>
-</section>
-<section id="once-installed-you-should-be-able-to-open-a-python-console-or-jupyter-notebook-and-run-the-following">
-<h2>4. Once installed, you should be able to open a python console or jupyter notebook and run the following:<a class="headerlink" href="#once-installed-you-should-be-able-to-open-a-python-console-or-jupyter-notebook-and-run-the-following" title="Link to this heading">#</a></h2>
-<blockquote>
-<div><div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pywfm</span>
+<p>or on Linux with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>pywfm-env/bin/activate
 </pre></div>
 </div>
 </div></blockquote>
-<aside class="footnote-list brackets">
-<aside class="footnote brackets" id="pythonversion" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
-<p>The pywfm module has been tested using python 3.7.9, 3.7.11, 3.10.2</p>
-</aside>
-</aside>
+</section>
+<section id="install-pywfm">
+<h2>3. Install pywfm<a class="headerlink" href="#install-pywfm" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>iwfm-pywfm
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--pre</span></code> is needed while pywfm 1.0 is a release candidate; without it, pip
+installs pywfm 0.2.x.</p>
+<p>The wheels for 64-bit Windows and Linux (x86-64) include the handle-based
+2026.0.1848 IWFM library, and pip installs the Intel Fortran and OpenMP
+runtimes it needs (<code class="docutils literal notranslate"><span class="pre">intel-fortran-rt</span></code>, <code class="docutils literal notranslate"><span class="pre">intel-openmp</span></code>) with them. On
+other platforms pip installs pywfm without a library; see
+<a class="reference internal" href="../libraries.html"><span class="doc">IWFM Libraries</span></a> to provide one.</p>
+</div></blockquote>
+</section>
+<section id="check-the-installation">
+<h2>4. Check the installation<a class="headerlink" href="#check-the-installation" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pywfm<span class="w"> </span>get-api-version
+</pre></div>
+</div>
+<p>This prints the IWFM version, the path of the library pywfm found, and its
+API generation.</p>
+</div></blockquote>
+</section>
+<section id="using-a-different-iwfm-library">
+<h2>Using a different IWFM library<a class="headerlink" href="#using-a-different-iwfm-library" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p>The library included in the wheel comes before the environment’s library
+folder in pywfm’s search order. To use another library, such as a stock DWR
+release, set the <code class="docutils literal notranslate"><span class="pre">PYWFM_DLL</span></code> environment variable or call
+<code class="docutils literal notranslate"><span class="pre">pywfm.load_dll()</span></code>; see <a class="reference internal" href="../libraries.html"><span class="doc">IWFM Libraries</span></a>.</p>
+</div></blockquote>
 </section>
 </section>
 
@@ -452,15 +463,15 @@ environment may be located here:</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Installation using Anaconda</p>
+        <p class="prev-next-title">Installation using conda</p>
       </div>
     </a>
     <a class="right-next"
-       href="../tutorial/index.html"
+       href="../libraries.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Tutorials</p>
+        <p class="prev-next-title">IWFM Libraries</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -482,11 +493,11 @@ environment may be located here:</p>
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-sure-python-3-is-installed-on-your-computer-and-pip-runs-from-the-command-line">1. Make sure python 3  is installed on your computer and pip runs from the command line</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-the-pywfm-python-code">2. Download the pywfm python code</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-the-latest-version-of-iwfm">3. Download the latest version of IWFM</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-iwfm2015-c-x64-dll-to-the-library-bin-folder-in-your-python-installation-or-virtual-environment">4. Copy IWFM2015_C_x64.dll to the Library/bin folder in your python installation or virtual environment</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#once-installed-you-should-be-able-to-open-a-python-console-or-jupyter-notebook-and-run-the-following">4. Once installed, you should be able to open a python console or jupyter notebook and run the following:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-your-python-version">1. Check your Python version</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-virtual-environment-recommended">2. Create a virtual environment (recommended)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-pywfm">3. Install pywfm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-installation">4. Check the installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-a-different-iwfm-library">Using a different IWFM library</a></li>
 </ul>
   </nav></div>
 

@@ -41,6 +41,7 @@ Data-Retrieval
    :toctree: generated/budget/data   
 
    get_n_columns
+   are_n_columns_same
    get_column_headers
    get_values
    get_values_for_a_column

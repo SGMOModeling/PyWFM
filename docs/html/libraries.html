@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>IWFM Libraries &#8212; PyWFM 1.0.0rc2 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.1/css/all.min.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.1/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=310747eb" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
+  <script src="_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
+
+    <script src="_static/documentation_options.js?v=40394f06"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'libraries';</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Tutorials" href="tutorial/index.html" />
+    <link rel="prev" title="Installation using pip" href="installation/python.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a id="pst-skip-link" class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar">
+<div class="bd-header__inner bd-page-width">
+  <label class="sidebar-toggle primary-toggle" for="__primary">
+    <span class="fa-solid fa-bars"></span>
+  </label>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 1.0.0rc2 documentation - Home"/>
+    <script>document.write(`<img src="_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 1.0.0rc2 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav class="navbar-nav">
+  <ul class="bd-navbar-elements navbar-nav">
+    
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="installation/index.html">
+                        Installation
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item current active">
+                      <a class="nav-link nav-internal" href="#">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="tutorial/index.html">
+                        Tutorial
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="reference/index.html">
+                        API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="migrating.html">
+                        Migrating to 1.0
+                      </a>
+                    </li>
+                
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script>
+    </div>
+  
+
+  
+    <label class="sidebar-toggle secondary-toggle" for="__secondary" tabindex="0">
+      <span class="fa-solid fa-outdent"></span>
+    </label>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          <div class="navbar-item">
+<nav class="navbar-nav">
+  <ul class="bd-navbar-elements navbar-nav">
+    
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="installation/index.html">
+                        Installation
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item current active">
+                      <a class="nav-link nav-internal" href="#">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="tutorial/index.html">
+                        Tutorial
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="reference/index.html">
+                        API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="migrating.html">
+                        Migrating to 1.0
+                      </a>
+                    </li>
+                
+  </ul>
+</nav></div>
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+
+
+<nav aria-label="Breadcrumb">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">IWFM Libraries</li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="iwfm-libraries">
+<h1>IWFM Libraries<a class="headerlink" href="#iwfm-libraries" title="Link to this heading">#</a></h1>
+<p>pywfm calls the IWFM C API, a shared library: <code class="docutils literal notranslate"><span class="pre">IWFM_C_x64.dll</span></code> on Windows
+and <code class="docutils literal notranslate"><span class="pre">libiwfm_c.so</span></code> on Linux. This page explains which libraries pywfm 1.0
+works with, how it finds one, and how to choose a specific one.</p>
+<section id="supported-libraries">
+<h2>Supported libraries<a class="headerlink" href="#supported-libraries" title="Link to this heading">#</a></h2>
+<p>pywfm 1.0 works with two generations of the IWFM library, and tells them apart
+when it loads one:</p>
+<ul class="simple">
+<li><p><strong>Stock DWR libraries</strong>, 2024.2.1594 and later, as released on the
+<a class="reference external" href="https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model">CNRA Open Data Platform</a>.
+The library holds one active model; pywfm selects the right model before
+every call. API generation <code class="docutils literal notranslate"><span class="pre">&quot;switch&quot;</span></code>.</p></li>
+<li><p><strong>The handle-based fork</strong>, 2026.0.1848.rev
+(<a class="reference external" href="https://github.com/hatch-tyler/integrated-water-flow-model">source</a>).
+Every model has its own handle. API generation <code class="docutils literal notranslate"><span class="pre">&quot;handle&quot;</span></code>.</p></li>
+</ul>
+<table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Stock DWR library (2024.2.1594+)</p></th>
+<th class="head"><p>Handle-based fork (2026.0.1848.rev)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>API generation (<code class="docutils literal notranslate"><span class="pre">pywfm.abi()</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;switch&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;handle&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Where to get it</p></td>
+<td><p>conda: <code class="docutils literal notranslate"><span class="pre">iwfmdll=2024.2.1594</span></code> or <code class="docutils literal notranslate"><span class="pre">iwfmdll=2025.0.1747</span></code>; any release
+from the CNRA Open Data Platform</p></td>
+<td><p>conda: <code class="docutils literal notranslate"><span class="pre">iwfmdll=2026.0.1848</span></code> (the default); included in the pip wheels</p></td>
+</tr>
+<tr class="row-even"><td><p>Several <code class="docutils literal notranslate"><span class="pre">IWFMModel</span></code> objects at once</p></td>
+<td><p>yes: pywfm selects the active model before each call and serializes
+calls</p></td>
+<td><p>yes, fully independent</p></td>
+</tr>
+<tr class="row-odd"><td><p>Killing one model while others are open</p></td>
+<td><p>breaks the others (a library limitation)</p></td>
+<td><p>safe</p></td>
+</tr>
+<tr class="row-even"><td><p>DSS input files</p></td>
+<td><p>DSS-6</p></td>
+<td><p>DSS-7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Results compared with the official release</p></td>
+<td><p>official</p></td>
+<td><p>within the solver tolerance (its matrix solver keeps the ILUT
+preconditioner across iterations), and different where upstream bugs
+are fixed (subsidence v5.0)</p></td>
+</tr>
+<tr class="row-even"><td><p>Required pumping and diversion data values (<code class="docutils literal notranslate"><span class="pre">pywfm.supply</span></code>)</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_budget_annual_cumulative_gw_storage_change</span></code></p></td>
+<td><p>invalid values (raises)</p></td>
+<td><p>yes</p></td>
+</tr>
+</tbody>
+</table>
+<p>pywfm 1.0 refuses to load the 2015-series libraries (2015.0.1273,
+2015.0.1403, 2015.1.1443). Use pywfm 0.2.x for those (see
+<a class="reference internal" href="installation/anaconda.html"><span class="doc">Installation using conda</span></a>).</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>A model’s DSS input files must match the library: the fork reads only DSS-7
+files and stock libraries read only DSS-6. Convert them with HEC-DSSVue if
+needed.</p>
+</div>
+</section>
+<section id="how-pywfm-finds-the-library">
+<h2>How pywfm finds the library<a class="headerlink" href="#how-pywfm-finds-the-library" title="Link to this heading">#</a></h2>
+<p>pywfm loads the library the first time an <code class="docutils literal notranslate"><span class="pre">IWFMModel</span></code>, <code class="docutils literal notranslate"><span class="pre">IWFMBudget</span></code> or
+<code class="docutils literal notranslate"><span class="pre">IWFMZBudget</span></code> is created, not at import. It uses the first of these that
+exists:</p>
+<ol class="arabic simple">
+<li><p>the library passed to <code class="docutils literal notranslate"><span class="pre">pywfm.load_dll(path)</span></code> before that;</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">PYWFM_DLL</span></code> environment variable: the library file, or a folder that
+contains it;</p></li>
+<li><p>the library included in the pip wheel;</p></li>
+<li><p>the active environment’s library folder: <code class="docutils literal notranslate"><span class="pre">Library\bin</span></code> on Windows,
+<code class="docutils literal notranslate"><span class="pre">lib</span></code> on Linux. The conda <code class="docutils literal notranslate"><span class="pre">iwfmdll</span></code> package installs the library
+there.</p></li>
+</ol>
+<p>If none exists, the error lists every place pywfm looked.</p>
+<p>A process can use only one IWFM library. Loading a second, different one
+raises <code class="docutils literal notranslate"><span class="pre">IWFMError</span></code>: Fortran module state lives in the library, which
+cannot be unloaded safely.</p>
+<p>To see which library pywfm uses, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pywfm<span class="w"> </span>get-api-version
+</pre></div>
+</div>
+<p>or, in Python:</p>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pywfm</span>
+<span class="n">pywfm</span><span class="o">.</span><span class="n">dll_path</span><span class="p">()</span>       <span class="c1"># the library file in use</span>
+<span class="n">pywfm</span><span class="o">.</span><span class="n">abi</span><span class="p">()</span>            <span class="c1"># "handle" (fork) or "switch" (stock)</span>
+<span class="n">pywfm</span><span class="o">.</span><span class="n">core_version</span><span class="p">()</span>   <span class="c1"># e.g. (2026, 0, 1848)</span>
+</pre></div>
+</div>
+</section>
+<section id="using-a-specific-library">
+<h2>Using a specific library<a class="headerlink" href="#using-a-specific-library" title="Link to this heading">#</a></h2>
+<p>To use a library you downloaded or built, such as the stock DWR 2026.0.1848
+release, point pywfm at it with <code class="docutils literal notranslate"><span class="pre">PYWFM_DLL</span></code> before starting Python. On
+Windows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">set</span><span class="w"> </span><span class="nv">PYWFM_DLL</span><span class="o">=</span>C:<span class="se">\p</span>ath<span class="se">\t</span>o<span class="se">\I</span>WFM_C_x64.dll
+</pre></div>
+</div>
+<p>In PowerShell:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:PYWFM_DLL</span> <span class="p">=</span> <span class="s2">"C:\path\to\IWFM_C_x64.dll"</span>
+</pre></div>
+</div>
+<p>On Linux:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PYWFM_DLL</span><span class="o">=</span>/path/to/libiwfm_c.so
+</pre></div>
+</div>
+<p>Or call <code class="docutils literal notranslate"><span class="pre">load_dll</span></code> before creating a model:</p>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pywfm</span>
+<span class="n">pywfm</span><span class="o">.</span><span class="n">load_dll</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\path\to\IWFM_C_x64.dll"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In a conda environment you can also switch to another stock release by
+installing its <code class="docutils literal notranslate"><span class="pre">iwfmdll</span></code> package (see <a class="reference internal" href="installation/anaconda.html"><span class="doc">Installation using conda</span></a>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>pywfm 1.0 removed <code class="docutils literal notranslate"><span class="pre">pywfm</span> <span class="pre">setup-pywfm</span></code>. It installs the library for pip
+installs of pywfm 0.2.x, whose wheel has none.</p>
+</div>
+</section>
+<section id="several-models-at-once">
+<h2>Several models at once<a class="headerlink" href="#several-models-at-once" title="Link to this heading">#</a></h2>
+<p>Several <code class="docutils literal notranslate"><span class="pre">IWFMModel</span></code> objects can be open at the same time with either
+library. With a stock library, pywfm selects each object’s model before
+every library call, under a lock. Killing one model with a stock library
+leaves the others unusable; kill them together at the end, or use the fork
+library.</p>
+<p>The IWFM library keeps a single log file per process. The first model opens
+it and later models share it. Asking for a different log file while one is
+open gives a warning; call <code class="docutils literal notranslate"><span class="pre">close_log_file()</span></code> first to switch.</p>
+<p><code class="docutils literal notranslate"><span class="pre">IWFMBudget</span></code> and <code class="docutils literal notranslate"><span class="pre">IWFMZBudget</span></code> have no handle: the library keeps one open
+budget file and one open zone budget file at a time.</p>
+</section>
+<section id="performance">
+<h2>Performance<a class="headerlink" href="#performance" title="Link to this heading">#</a></h2>
+<p>The IWFM library uses the calling thread’s stack, and models need far more
+than a Python thread has (the IWFM executables reserve 256 MB). pywfm runs
+every library call on a worker thread with a 255 MB stack, one worker per
+calling thread.</p>
+<p>The library runs parts of a simulation on up to 16 OpenMP threads. That helps
+large models but slows small ones. With the fork library (2026.0.1848.rev,
+fork commit a36acdf or later), set <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code> in the environment
+before pywfm loads the library to choose the number of threads; stock
+libraries always choose their own.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="installation/python.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Installation using pip</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tutorial/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Tutorials</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-libraries">Supported libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-pywfm-finds-the-library">How pywfm finds the library</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-a-specific-library">Using a specific library</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#several-models-at-once">Several models at once</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/libraries.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, California Department of Water Resources.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.15.2.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

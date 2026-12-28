@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Installation &#8212; PyWFM 0.2.6 documentation</title>
+    <title>Installation &#8212; PyWFM 1.0.0rc2 documentation</title>
   
   
   
@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=310747eb" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
   <script src="../_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
 
-    <script src="../_static/documentation_options.js?v=fc7d8818"></script>
+    <script src="../_static/documentation_options.js?v=40394f06"></script>
     <script src="../_static/doctools.js?v=888ff710"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -44,7 +44,7 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Installation using Anaconda" href="anaconda.html" />
+    <link rel="next" title="Installation using conda" href="anaconda.html" />
     <link rel="prev" title="PyWFM Documentation" href="../index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -122,8 +122,8 @@
       
     
     
-    <img src="../_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 0.2.6 documentation - Home"/>
-    <script>document.write(`<img src="../_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 0.2.6 documentation - Home"/>`);</script>
+    <img src="../_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 1.0.0rc2 documentation - Home"/>
+    <script>document.write(`<img src="../_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 1.0.0rc2 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -146,6 +146,13 @@
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../libraries.html">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="../tutorial/index.html">
                         Tutorial
                       </a>
@@ -155,6 +162,13 @@
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="../reference/index.html">
                         API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../migrating.html">
+                        Migrating to 1.0
                       </a>
                     </li>
                 
@@ -248,6 +262,13 @@ document.write(`
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../libraries.html">
+                        IWFM Libraries
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="../tutorial/index.html">
                         Tutorial
                       </a>
@@ -257,6 +278,13 @@ document.write(`
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="../reference/index.html">
                         API Reference
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../migrating.html">
+                        Migrating to 1.0
                       </a>
                     </li>
                 
@@ -291,8 +319,8 @@ document.write(`
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="anaconda.html">Installation using Anaconda</a></li>
-<li class="toctree-l1"><a class="reference internal" href="python.html">Installation using Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="anaconda.html">Installation using conda</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Installation using pip</a></li>
 </ul>
 </div>
 </nav></div>
@@ -349,16 +377,27 @@ document.write(`
                   
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
-<p>This guide explains the installation process.</p>
-<section id="overview">
-<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>To use the pywfm package, there are several installation steps required.</p>
+<p>pywfm 1.0 needs Python 3.10 or later on 64-bit Windows or Linux, and an IWFM
+library (see <a class="reference internal" href="../libraries.html"><span class="doc">IWFM Libraries</span></a>).</p>
+<p>There are two ways to install it:</p>
+<ul class="simple">
+<li><p><strong>conda</strong> (recommended) installs pywfm and the IWFM library as separate
+packages from the <code class="docutils literal notranslate"><span class="pre">cadwr-sgmo</span></code> channel, so you can choose the library
+version.</p></li>
+<li><p><strong>pip</strong> installs a wheel that includes the handle-based 2026.0.1848 library
+and the Intel runtimes it needs.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>pywfm 1.0 is a release candidate (1.0.0rc2). conda installs it only from
+the <code class="docutils literal notranslate"><span class="pre">rc</span></code> label of the <code class="docutils literal notranslate"><span class="pre">cadwr-sgmo</span></code> channel, and pip only with
+<code class="docutils literal notranslate"><span class="pre">--pre</span></code>. Without those, both install pywfm 0.2.x.</p>
+</div>
 <div class="button docutils container">
-<p><a class="reference internal" href="anaconda.html"><span class="doc">Installation with Anaconda</span></a> <a class="reference internal" href="python.html"><span class="doc">Installation with Python</span></a></p>
+<p><a class="reference internal" href="anaconda.html"><span class="doc">Installation with conda</span></a> <a class="reference internal" href="python.html"><span class="doc">Installation with pip</span></a></p>
 </div>
 <div class="toctree-wrapper compound">
 </div>
-</section>
 </section>
 
 
@@ -385,7 +424,7 @@ document.write(`
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Installation using Anaconda</p>
+        <p class="prev-next-title">Installation using conda</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -398,18 +437,6 @@ document.write(`
               
                 <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
-
-  <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
-</ul>
-  </nav></div>
 
   <div class="sidebar-secondary-item">
 
