@@ -25,8 +25,8 @@ Installation using Anaconda
    .. note::
       pywfm 0.2.6 and earlier can't find the IWFM DLL on Python 3.15 or later,
       and ``import pywfm`` fails with
-      ``FileNotFoundError: No IWFM API DLL was found.`` Upgrade to pywfm 0.2.7,
-      or pin ``python=3.13`` when you create the environment.
+      ``FileNotFoundError: No IWFM API DLL was found.`` Upgrade to pywfm 0.2.7
+      or later, or pin ``python=3.13`` when you create the environment.
 
 3. Activate the conda environment you created
 =============================================
@@ -65,15 +65,15 @@ Installation using Anaconda
    +----------------------+------------------+
    | IWFM API Version     | pywfm Version    |
    +======================+==================+
-   | 2015.0.1273          | 0.2.7            |
+   | 2015.0.1273          | 0.2.8            |
    +----------------------+------------------+
-   | 2015.0.1403          | 0.2.7            |
+   | 2015.0.1403          | 0.2.8            |
    +----------------------+------------------+
-   | 2015.1.1443          | 0.2.7            |
+   | 2015.1.1443          | 0.2.8            |
    +----------------------+------------------+
-   | 2024.2.1594          | 0.2.7            |
+   | 2024.2.1594          | 0.2.8            |
    +----------------------+------------------+
-   | 2025.0.1747          | 0.2.7            |
+   | 2025.0.1747          | 0.2.8            |
    +----------------------+------------------+
    
    

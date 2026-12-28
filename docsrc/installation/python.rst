@@ -26,59 +26,52 @@ Installation using Python
       go to https://www.anaconda.com/products/individual
 
 
-2. Download the pywfm python code
-===================================
+2. Install pywfm
+================
 
    .. code-block:: bash
-      
-	  pip install git+https://github.com/SGMOModeling/PyWFM.git
 
-   .. tip::
-      if pywfm is already installed and you want to install the latest version
-      it is recommended to uninstall first as pip may not see a difference between 
-      the version installed and the updates.
-
-      .. code-block:: bash
-
-         pip uninstall pywfm
-   
-   or
-
-   go to https://github.com/SGMOModeling/PyWFM and download the code as a ZIP archive.
-
-   .. image:: ../_static/CodeDownload.png
-      :alt: github link to download pywfm module
+      pip install iwfm-pywfm
 
    .. note::
-      By downloading the ZIP archive of the pywfm package, the module can be upzipped and placed 
-      in a location of the users choice. a .pth file containing the path to the pywfm package can 
-      be saved in the site-packages folder of the python installation.
+      This installs pywfm 0.2.8. pywfm 1.0 is a release candidate; to try it,
+      use ``pip install --pre iwfm-pywfm``. Its wheels include an IWFM library,
+      so step 3 isn't needed.
 
-      For example, with an ArcGIS Pro python environment the site packages folder for a cloned
-      environment may be located here:
+3. Install the IWFM DLL
+=======================
 
-      C:\\Users\\<UserName>\\AppData\\Local\\ESRI\\conda\\envs\\<VirtualEnvironmentName>\\Lib\\site-packages
+   pywfm needs the IWFM DLL, which the pip package doesn't include. Download
+   it from the CNRA Open Data Platform and copy it into your python
+   environment with:
 
+   .. code-block:: bash
 
-3. Download the latest version of IWFM
-======================================
+      pywfm setup-pywfm --version 1747
 
-   Go to https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model
+   Use the build number of the IWFM release you want, for example ``1273``,
+   ``1403``, ``1443`` (the default), ``1594`` or ``1747``. The DLL is copied
+   to the Library/bin folder of the active python environment.
 
-   Click on the download button next to the latest version of IWFM
+   If you already downloaded IWFM from
+   https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model, point
+   setup-pywfm at the folder holding the DLL (IWFM_C_x64.dll, or
+   IWFM2015_C_x64.dll for the 2015 series) instead:
 
-   .. image:: ../_static/DownloadIWFM.png
-      :alt: Download IWFM from the CNRA Open Data Platform
+   .. code-block:: bash
 
-   .. important::
-      Downloading IWFM includes the IWFM dll that the pywfm python module is dependent on to work
+      pywfm setup-pywfm --path C:\path\to\folder
 
-4. Copy IWFM2015_C_x64.dll to the Library/bin folder in your python installation or virtual environment
-=======================================================================================================
+   .. note::
+      pywfm 0.2.6 and 0.2.7 aren't on PyPI. In those versions ``import pywfm``
+      fails before a DLL is installed, which also stops setup-pywfm from
+      running. Use pywfm 0.2.8 or later with pip.
 
-   .. important::
-      if this is not done, pywfm will not work as-is. The path to the dll could be updated in the pywfm __init__.py file
+   To check that pywfm finds the DLL, run:
 
+   .. code-block:: bash
+
+      pywfm get-api-version
 
 4. Once installed, you should be able to open a python console or jupyter notebook and run the following:
 =========================================================================================================

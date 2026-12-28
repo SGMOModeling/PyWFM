@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Installation using Python &#8212; PyWFM 0.2.7 documentation</title>
+    <title>Installation using Python &#8212; PyWFM 0.2.8 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
   <script src="../_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
 
-    <script src="../_static/documentation_options.js?v=58050c01"></script>
+    <script src="../_static/documentation_options.js?v=b01fafc3"></script>
     <script src="../_static/doctools.js?v=888ff710"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,8 +122,8 @@
       
     
     
-    <img src="../_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 0.2.7 documentation - Home"/>
-    <script>document.write(`<img src="../_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 0.2.7 documentation - Home"/>`);</script>
+    <img src="../_static/sgmo_logo.png" class="logo__image only-light" alt="PyWFM 0.2.8 documentation - Home"/>
+    <script>document.write(`<img src="../_static/sgmo_logo.png" class="logo__image only-dark" alt="PyWFM 0.2.8 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -370,53 +370,48 @@ document.write(`
 </div>
 </div></blockquote>
 </section>
-<section id="download-the-pywfm-python-code">
-<h2>2. Download the pywfm python code<a class="headerlink" href="#download-the-pywfm-python-code" title="Link to this heading">#</a></h2>
+<section id="install-pywfm">
+<h2>2. Install pywfm<a class="headerlink" href="#install-pywfm" title="Link to this heading">#</a></h2>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/SGMOModeling/PyWFM.git
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>iwfm-pywfm
 </pre></div>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>if pywfm is already installed and you want to install the latest version
-it is recommended to uninstall first as pip may not see a difference between
-the version installed and the updates.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>uninstall<span class="w"> </span>pywfm
-</pre></div>
-</div>
-</div>
-<p>or</p>
-<p>go to <a class="github reference external" href="https://github.com/SGMOModeling/PyWFM">SGMOModeling/PyWFM</a> and download the code as a ZIP archive.</p>
-<img alt="github link to download pywfm module" src="../_images/CodeDownload.png" />
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>By downloading the ZIP archive of the pywfm package, the module can be upzipped and placed
-in a location of the users choice. a .pth file containing the path to the pywfm package can
-be saved in the site-packages folder of the python installation.</p>
-<p>For example, with an ArcGIS Pro python environment the site packages folder for a cloned
-environment may be located here:</p>
-<p>C:\Users\&lt;UserName&gt;\AppData\Local\ESRI\conda\envs\&lt;VirtualEnvironmentName&gt;\Lib\site-packages</p>
+<p>This installs pywfm 0.2.8. pywfm 1.0 is a release candidate; to try it,
+use <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--pre</span> <span class="pre">iwfm-pywfm</span></code>. Its wheels include an IWFM library,
+so step 3 isn’t needed.</p>
 </div>
 </div></blockquote>
 </section>
-<section id="download-the-latest-version-of-iwfm">
-<h2>3. Download the latest version of IWFM<a class="headerlink" href="#download-the-latest-version-of-iwfm" title="Link to this heading">#</a></h2>
+<section id="install-the-iwfm-dll">
+<h2>3. Install the IWFM DLL<a class="headerlink" href="#install-the-iwfm-dll" title="Link to this heading">#</a></h2>
 <blockquote>
-<div><p>Go to <a class="reference external" href="https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model">https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model</a></p>
-<p>Click on the download button next to the latest version of IWFM</p>
-<img alt="Download IWFM from the CNRA Open Data Platform" src="../_images/DownloadIWFM.png" />
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>Downloading IWFM includes the IWFM dll that the pywfm python module is dependent on to work</p>
+<div><p>pywfm needs the IWFM DLL, which the pip package doesn’t include. Download
+it from the CNRA Open Data Platform and copy it into your python
+environment with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pywfm<span class="w"> </span>setup-pywfm<span class="w"> </span>--version<span class="w"> </span><span class="m">1747</span>
+</pre></div>
 </div>
-</div></blockquote>
-</section>
-<section id="copy-iwfm2015-c-x64-dll-to-the-library-bin-folder-in-your-python-installation-or-virtual-environment">
-<h2>4. Copy IWFM2015_C_x64.dll to the Library/bin folder in your python installation or virtual environment<a class="headerlink" href="#copy-iwfm2015-c-x64-dll-to-the-library-bin-folder-in-your-python-installation-or-virtual-environment" title="Link to this heading">#</a></h2>
-<blockquote>
-<div><div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>if this is not done, pywfm will not work as-is. The path to the dll could be updated in the pywfm __init__.py file</p>
+<p>Use the build number of the IWFM release you want, for example <code class="docutils literal notranslate"><span class="pre">1273</span></code>,
+<code class="docutils literal notranslate"><span class="pre">1403</span></code>, <code class="docutils literal notranslate"><span class="pre">1443</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">1594</span></code> or <code class="docutils literal notranslate"><span class="pre">1747</span></code>. The DLL is copied
+to the Library/bin folder of the active python environment.</p>
+<p>If you already downloaded IWFM from
+<a class="reference external" href="https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model">https://data.cnra.ca.gov/dataset/iwfm-integrated-water-flow-model</a>, point
+setup-pywfm at the folder holding the DLL (IWFM_C_x64.dll, or
+IWFM2015_C_x64.dll for the 2015 series) instead:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pywfm<span class="w"> </span>setup-pywfm<span class="w"> </span>--path<span class="w"> </span>C:<span class="se">\p</span>ath<span class="se">\t</span>o<span class="se">\f</span>older
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>pywfm 0.2.6 and 0.2.7 aren’t on PyPI. In those versions <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">pywfm</span></code>
+fails before a DLL is installed, which also stops setup-pywfm from
+running. Use pywfm 0.2.8 or later with pip.</p>
+</div>
+<p>To check that pywfm finds the DLL, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pywfm<span class="w"> </span>get-api-version
+</pre></div>
 </div>
 </div></blockquote>
 </section>
@@ -483,9 +478,8 @@ environment may be located here:</p>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-sure-python-3-is-installed-on-your-computer-and-pip-runs-from-the-command-line">1. Make sure python 3  is installed on your computer and pip runs from the command line</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-the-pywfm-python-code">2. Download the pywfm python code</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-the-latest-version-of-iwfm">3. Download the latest version of IWFM</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-iwfm2015-c-x64-dll-to-the-library-bin-folder-in-your-python-installation-or-virtual-environment">4. Copy IWFM2015_C_x64.dll to the Library/bin folder in your python installation or virtual environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-pywfm">2. Install pywfm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-iwfm-dll">3. Install the IWFM DLL</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#once-installed-you-should-be-able-to-open-a-python-console-or-jupyter-notebook-and-run-the-following">4. Once installed, you should be able to open a python console or jupyter notebook and run the following:</a></li>
 </ul>
   </nav></div>
